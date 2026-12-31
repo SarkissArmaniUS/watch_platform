@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Mondays, so a new vulnerability in a library is noticed without a push.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+# The job only reads the code. It cannot push, publish or see secrets.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: No secret or oversized files
+        run: |
+          bad=$(git ls-files | grep -E '(^|/)(\.env($|\.)|id_rsa|.*\.(pem|key|p12)$)' || true)
+          if [ -n "$bad" ]; then echo "::error::Remove these files from git: $bad"; exit 1; fi
+          big=$(git ls-files -z | xargs -0 -I{} find {} -type f -size +20M)
+          if [ -n "$big" ]; then echo "::error::Files over 20 MB: $big"; exit 1; fi
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Exactly the versions from package-lock.json, without running their install scripts.
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+      - name: Known vulnerabilities in libraries
+        run: npm audit --audit-level=high

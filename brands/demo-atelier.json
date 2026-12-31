@@ -1,0 +1,1616 @@
+{
+  "name": "Demo Atelier",
+  "title": "Watch configurator",
+  "language": "en",
+  "colors": {
+    "page": "#d5dad9",
+    "panel": "#f4f6f5",
+    "ink": "#15211f",
+    "muted": "#53625f",
+    "accent": "#0f5c4d"
+  },
+  "intro": "Choose each part and see at once whether the watch can be made. Click a part on the model to find it in the list.",
+  "styles": [
+    {
+      "id": "car",
+      "label": "Car",
+      "items": [
+        {
+          "id": "red-coupe",
+          "label": "Red coupé",
+          "palette": [
+            "#a11a22",
+            "#1a1a1c",
+            "#b9bcc0"
+          ]
+        },
+        {
+          "id": "green-roadster",
+          "label": "Green roadster",
+          "palette": [
+            "#1e4636",
+            "#a2683a",
+            "#d9cdb4"
+          ]
+        },
+        {
+          "id": "silver-tourer",
+          "label": "Silver tourer",
+          "palette": [
+            "#a9adb1",
+            "#5a1f28",
+            "#2a2b2e"
+          ]
+        },
+        {
+          "id": "blue-saloon",
+          "label": "Blue saloon",
+          "palette": [
+            "#1f3b66",
+            "#c9b390",
+            "#cfd2d4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interior",
+      "label": "Interior",
+      "items": [
+        {
+          "id": "oak-linen",
+          "label": "Oak and linen",
+          "palette": [
+            "#e8dfcd",
+            "#b58a58",
+            "#7a7f78"
+          ]
+        },
+        {
+          "id": "walnut",
+          "label": "Walnut study",
+          "palette": [
+            "#4a2d1d",
+            "#1f4033",
+            "#c8a35c"
+          ]
+        },
+        {
+          "id": "loft",
+          "label": "Concrete loft",
+          "palette": [
+            "#85898c",
+            "#1c1d1f",
+            "#b4683c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "label": "Café",
+      "items": [
+        {
+          "id": "espresso",
+          "label": "Espresso bar",
+          "palette": [
+            "#3a2418",
+            "#e6dac4",
+            "#c39a55"
+          ]
+        },
+        {
+          "id": "terracotta",
+          "label": "Terracotta café",
+          "palette": [
+            "#c9795a",
+            "#efe4d2",
+            "#2f4a3a"
+          ]
+        },
+        {
+          "id": "mint",
+          "label": "Mint pâtisserie",
+          "palette": [
+            "#a9c7b5",
+            "#f0e6dc",
+            "#d59a86"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yacht",
+      "label": "Yacht",
+      "items": [
+        {
+          "id": "teak",
+          "label": "Teak and navy",
+          "palette": [
+            "#1c3357",
+            "#a8713f",
+            "#f0eee8"
+          ]
+        },
+        {
+          "id": "white",
+          "label": "White motor yacht",
+          "palette": [
+            "#eceae4",
+            "#6c7176",
+            "#1d2f4f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aviation",
+      "label": "Aviation",
+      "items": [
+        {
+          "id": "cream-cabin",
+          "label": "Cream cabin",
+          "palette": [
+            "#e3d7c0",
+            "#6b452c",
+            "#c8a35c"
+          ]
+        },
+        {
+          "id": "graphite-cabin",
+          "label": "Graphite cabin",
+          "palette": [
+            "#2b2d30",
+            "#8b8f93",
+            "#7a2430"
+          ]
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "classic",
+      "name": "Classic",
+      "catalogVersion": "classic-1",
+      "orderPrefix": "DC",
+      "model": {
+        "kind": "classic"
+      },
+      "styleParts": {
+        "dial": "dial-color",
+        "strap": "strap-color",
+        "metals": [
+          "case-color",
+          "bezel",
+          "hand-color"
+        ]
+      },
+      "parts": [
+        {
+          "id": "case-color",
+          "label": "Case finish",
+          "keywords": [
+            "case",
+            "case finish"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "CL-CASE-STEEL",
+              "label": "Steel",
+              "keywords": [
+                "steel",
+                "silver"
+              ],
+              "look": {
+                "color": "#cfd2d4",
+                "metalness": 1,
+                "roughness": 0.22
+              }
+            },
+            {
+              "id": "gold",
+              "article": "CL-CASE-GOLD",
+              "label": "Gold tone",
+              "keywords": [
+                "gold",
+                "golden"
+              ],
+              "look": {
+                "color": "#dcae5f",
+                "metalness": 1,
+                "roughness": 0.2
+              }
+            },
+            {
+              "id": "rose",
+              "article": "CL-CASE-ROSE",
+              "label": "Rose tone",
+              "keywords": [
+                "rose",
+                "rose gold"
+              ],
+              "look": {
+                "color": "#d49a7e",
+                "metalness": 1,
+                "roughness": 0.2
+              }
+            },
+            {
+              "id": "black",
+              "article": "CL-CASE-BLACK",
+              "label": "Black",
+              "keywords": [
+                "black"
+              ],
+              "look": {
+                "color": "#1d1e21",
+                "metalness": 0.75,
+                "roughness": 0.38
+              }
+            }
+          ]
+        },
+        {
+          "id": "bezel",
+          "label": "Bezel",
+          "keywords": [
+            "bezel"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "CL-BEZEL-STEEL",
+              "label": "Steel",
+              "keywords": [
+                "steel",
+                "silver"
+              ],
+              "look": {
+                "color": "#cfd2d4",
+                "metalness": 1,
+                "roughness": 0.22
+              }
+            },
+            {
+              "id": "gold",
+              "article": "CL-BEZEL-GOLD",
+              "label": "Gold tone",
+              "keywords": [
+                "gold",
+                "golden"
+              ],
+              "look": {
+                "color": "#dcae5f",
+                "metalness": 1,
+                "roughness": 0.2
+              }
+            },
+            {
+              "id": "rose",
+              "article": "CL-BEZEL-ROSE",
+              "label": "Rose tone",
+              "keywords": [
+                "rose",
+                "rose gold"
+              ],
+              "look": {
+                "color": "#d49a7e",
+                "metalness": 1,
+                "roughness": 0.2
+              }
+            },
+            {
+              "id": "black",
+              "article": "CL-BEZEL-BLACK",
+              "label": "Black",
+              "keywords": [
+                "black"
+              ],
+              "look": {
+                "color": "#1d1e21",
+                "metalness": 0.75,
+                "roughness": 0.38
+              }
+            }
+          ]
+        },
+        {
+          "id": "dial-color",
+          "label": "Dial colour",
+          "keywords": [
+            "dial"
+          ],
+          "default": "ivory",
+          "options": [
+            {
+              "id": "ivory",
+              "article": "CL-DIAL-IVORY",
+              "label": "Ivory",
+              "keywords": [
+                "ivory",
+                "cream",
+                "white"
+              ],
+              "look": {
+                "color": "#efe9da",
+                "metalness": 0,
+                "roughness": 0.45
+              }
+            },
+            {
+              "id": "blue",
+              "article": "CL-DIAL-BLUE",
+              "label": "Blue",
+              "keywords": [
+                "blue",
+                "navy",
+                "dark blue"
+              ],
+              "look": {
+                "color": "#1c3a66",
+                "metalness": 0,
+                "roughness": 0.45
+              }
+            },
+            {
+              "id": "green",
+              "article": "CL-DIAL-GREEN",
+              "label": "Green",
+              "keywords": [
+                "green",
+                "dark green"
+              ],
+              "look": {
+                "color": "#1f4a3a",
+                "metalness": 0,
+                "roughness": 0.45
+              }
+            },
+            {
+              "id": "burgundy",
+              "article": "CL-DIAL-BURGUNDY",
+              "label": "Burgundy",
+              "keywords": [
+                "burgundy",
+                "dark red"
+              ],
+              "look": {
+                "color": "#5e1f2a",
+                "metalness": 0,
+                "roughness": 0.45
+              }
+            },
+            {
+              "id": "salmon",
+              "article": "CL-DIAL-SALMON",
+              "label": "Salmon",
+              "keywords": [
+                "salmon",
+                "pink",
+                "copper"
+              ],
+              "look": {
+                "color": "#d9957a",
+                "metalness": 0,
+                "roughness": 0.45
+              }
+            },
+            {
+              "id": "grey",
+              "article": "CL-DIAL-GREY",
+              "label": "Grey",
+              "keywords": [
+                "grey",
+                "gray"
+              ],
+              "look": {
+                "color": "#777c80",
+                "metalness": 0,
+                "roughness": 0.45
+              }
+            },
+            {
+              "id": "black",
+              "article": "CL-DIAL-BLACK",
+              "label": "Black",
+              "keywords": [
+                "black"
+              ],
+              "look": {
+                "color": "#17181a",
+                "metalness": 0,
+                "roughness": 0.45
+              }
+            }
+          ]
+        },
+        {
+          "id": "markers",
+          "label": "Markers",
+          "keywords": [
+            "markers",
+            "indexes",
+            "indices"
+          ],
+          "default": "batons",
+          "options": [
+            {
+              "id": "batons",
+              "article": "CL-MARK-BATON",
+              "label": "Batons",
+              "keywords": [
+                "baton",
+                "batons",
+                "lines"
+              ]
+            },
+            {
+              "id": "dots",
+              "article": "CL-MARK-DOT",
+              "label": "Dots",
+              "keywords": [
+                "dot",
+                "dots",
+                "round"
+              ]
+            },
+            {
+              "id": "numerals",
+              "article": "CL-MARK-NUM",
+              "label": "Numerals",
+              "keywords": [
+                "numerals",
+                "numbers"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hand-shape",
+          "label": "Hand shape",
+          "keywords": [
+            "hands"
+          ],
+          "default": "leaf",
+          "options": [
+            {
+              "id": "leaf",
+              "article": "CL-HAND-LEAF",
+              "label": "Leaf",
+              "keywords": [
+                "leaf"
+              ]
+            },
+            {
+              "id": "baton",
+              "article": "CL-HAND-BATON",
+              "label": "Baton",
+              "keywords": [
+                "baton",
+                "straight"
+              ]
+            },
+            {
+              "id": "dauphine",
+              "article": "CL-HAND-DAUPHINE",
+              "label": "Dauphine",
+              "keywords": [
+                "dauphine"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hand-color",
+          "label": "Hands and markers colour",
+          "keywords": [
+            "hands",
+            "markers"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "CL-HANDS-STEEL",
+              "label": "Steel",
+              "keywords": [
+                "steel",
+                "silver"
+              ],
+              "look": {
+                "color": "#cfd2d4",
+                "metalness": 1,
+                "roughness": 0.22
+              }
+            },
+            {
+              "id": "gold",
+              "article": "CL-HANDS-GOLD",
+              "label": "Gold tone",
+              "keywords": [
+                "gold",
+                "golden"
+              ],
+              "look": {
+                "color": "#dcae5f",
+                "metalness": 1,
+                "roughness": 0.2
+              }
+            },
+            {
+              "id": "rose",
+              "article": "CL-HANDS-ROSE",
+              "label": "Rose tone",
+              "keywords": [
+                "rose",
+                "rose gold"
+              ],
+              "look": {
+                "color": "#d49a7e",
+                "metalness": 1,
+                "roughness": 0.2
+              }
+            },
+            {
+              "id": "black",
+              "article": "CL-HANDS-BLACK",
+              "label": "Black",
+              "keywords": [
+                "black"
+              ],
+              "look": {
+                "color": "#1d1e21",
+                "metalness": 0.75,
+                "roughness": 0.38
+              }
+            }
+          ]
+        },
+        {
+          "id": "strap-color",
+          "label": "Strap colour",
+          "keywords": [
+            "strap",
+            "band"
+          ],
+          "default": "cognac",
+          "skipWhen": {
+            "partId": "strap",
+            "optionId": "bracelet"
+          },
+          "options": [
+            {
+              "id": "cognac",
+              "article": "CL-STRAP-COGNAC",
+              "label": "Cognac",
+              "keywords": [
+                "cognac",
+                "light brown",
+                "tan"
+              ],
+              "look": {
+                "color": "#8f5227",
+                "metalness": 0,
+                "roughness": 0.62
+              }
+            },
+            {
+              "id": "brown",
+              "article": "CL-STRAP-BROWN",
+              "label": "Dark brown",
+              "keywords": [
+                "dark brown",
+                "brown"
+              ],
+              "look": {
+                "color": "#3d2518",
+                "metalness": 0,
+                "roughness": 0.62
+              }
+            },
+            {
+              "id": "black",
+              "article": "CL-STRAP-BLACK",
+              "label": "Black",
+              "keywords": [
+                "black"
+              ],
+              "look": {
+                "color": "#1b1a1a",
+                "metalness": 0,
+                "roughness": 0.6
+              }
+            },
+            {
+              "id": "navy",
+              "article": "CL-STRAP-NAVY",
+              "label": "Navy",
+              "keywords": [
+                "navy",
+                "blue",
+                "dark blue"
+              ],
+              "look": {
+                "color": "#1d2f4f",
+                "metalness": 0,
+                "roughness": 0.62
+              }
+            },
+            {
+              "id": "forest",
+              "article": "CL-STRAP-FOREST",
+              "label": "Forest",
+              "keywords": [
+                "forest",
+                "green",
+                "dark green"
+              ],
+              "look": {
+                "color": "#24402f",
+                "metalness": 0,
+                "roughness": 0.62
+              }
+            },
+            {
+              "id": "burgundy",
+              "article": "CL-STRAP-BURGUNDY",
+              "label": "Burgundy",
+              "keywords": [
+                "burgundy",
+                "dark red"
+              ],
+              "look": {
+                "color": "#58202a",
+                "metalness": 0,
+                "roughness": 0.62
+              }
+            },
+            {
+              "id": "sand",
+              "article": "CL-STRAP-SAND",
+              "label": "Sand",
+              "keywords": [
+                "sand",
+                "beige"
+              ],
+              "look": {
+                "color": "#bfa57f",
+                "metalness": 0,
+                "roughness": 0.66
+              }
+            },
+            {
+              "id": "grey",
+              "article": "CL-STRAP-GREY",
+              "label": "Grey",
+              "keywords": [
+                "grey",
+                "gray"
+              ],
+              "look": {
+                "color": "#6d7073",
+                "metalness": 0,
+                "roughness": 0.62
+              }
+            }
+          ]
+        },
+        {
+          "id": "case",
+          "label": "Case size",
+          "role": "case",
+          "keywords": [
+            "case"
+          ],
+          "default": "c40",
+          "options": [
+            {
+              "id": "c40",
+              "article": "CL-CASE-40",
+              "label": "40 mm",
+              "keywords": [
+                "40mm",
+                "40"
+              ],
+              "spec": {
+                "movementSeatMm": 26,
+                "dialSeatMm": 31.5,
+                "innerHeightMm": 8,
+                "lugWidthMm": 20,
+                "waterResistanceM": 50,
+                "outerMm": 40
+              }
+            },
+            {
+              "id": "c38",
+              "article": "CL-CASE-38",
+              "label": "38 mm",
+              "keywords": [
+                "38mm",
+                "38"
+              ],
+              "spec": {
+                "movementSeatMm": 26,
+                "dialSeatMm": 29.5,
+                "innerHeightMm": 7,
+                "lugWidthMm": 18,
+                "waterResistanceM": 50,
+                "outerMm": 38
+              }
+            }
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "Movement",
+          "role": "movement",
+          "keywords": [
+            "movement"
+          ],
+          "default": "auto",
+          "options": [
+            {
+              "id": "auto",
+              "article": "CL-MOV-AUTO",
+              "label": "Automatic with date",
+              "keywords": [
+                "automatic"
+              ],
+              "spec": {
+                "diameterMm": 25.6,
+                "heightMm": 4.6,
+                "hasDate": true
+              }
+            },
+            {
+              "id": "slim",
+              "article": "CL-MOV-SLIM",
+              "label": "Slim hand-wound",
+              "keywords": [
+                "slim",
+                "hand wound",
+                "manual"
+              ],
+              "spec": {
+                "diameterMm": 23.3,
+                "heightMm": 2.5,
+                "hasDate": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "dial",
+          "label": "Dial",
+          "role": "dial",
+          "keywords": [
+            "dial"
+          ],
+          "default": "date",
+          "options": [
+            {
+              "id": "date",
+              "article": "CL-DIAL-DATE",
+              "label": "With date",
+              "keywords": [
+                "with date"
+              ],
+              "spec": {
+                "diametersMm": [
+                  31.5,
+                  29.5
+                ],
+                "thicknessMm": 0.4,
+                "hasDate": true
+              }
+            },
+            {
+              "id": "plain",
+              "article": "CL-DIAL-PLAIN",
+              "label": "No date",
+              "keywords": [
+                "without date",
+                "plain"
+              ],
+              "spec": {
+                "diametersMm": [
+                  31.5,
+                  29.5
+                ],
+                "thicknessMm": 0.4,
+                "hasDate": false
+              }
+            },
+            {
+              "id": "enamel",
+              "article": "CL-DIAL-ENAMEL",
+              "label": "Enamel, made to order",
+              "keywords": [
+                "enamel"
+              ],
+              "spec": {
+                "diametersMm": [
+                  31.5,
+                  29.5
+                ],
+                "hasDate": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "hand-length",
+          "label": "Hand length",
+          "role": "hands",
+          "keywords": [
+            "hands"
+          ],
+          "default": "long",
+          "options": [
+            {
+              "id": "long",
+              "article": "CL-HANDS-L",
+              "label": "Long, 14 mm",
+              "keywords": [
+                "long"
+              ],
+              "spec": {
+                "minuteHandMm": 14
+              }
+            },
+            {
+              "id": "short",
+              "article": "CL-HANDS-S",
+              "label": "Short, 12.5 mm",
+              "keywords": [
+                "short"
+              ],
+              "spec": {
+                "minuteHandMm": 12.5
+              }
+            }
+          ]
+        },
+        {
+          "id": "strap",
+          "label": "Strap type",
+          "role": "strap",
+          "keywords": [
+            "strap",
+            "band",
+            "bracelet"
+          ],
+          "default": "leather",
+          "options": [
+            {
+              "id": "rubber",
+              "article": "CL-STRAP-RUBBER",
+              "label": "Rubber",
+              "keywords": [
+                "rubber"
+              ],
+              "spec": {
+                "widthsMm": [
+                  20,
+                  18
+                ],
+                "avoidWater": false
+              }
+            },
+            {
+              "id": "leather",
+              "article": "CL-STRAP-LEATHER",
+              "label": "Leather",
+              "keywords": [
+                "leather"
+              ],
+              "spec": {
+                "widthsMm": [
+                  20,
+                  18
+                ],
+                "avoidWater": true
+              }
+            },
+            {
+              "id": "bracelet",
+              "article": "CL-STRAP-BRACELET",
+              "label": "Steel bracelet",
+              "keywords": [
+                "bracelet",
+                "steel bracelet"
+              ],
+              "spec": {
+                "widthsMm": [
+                  20
+                ],
+                "avoidWater": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chronograph",
+      "name": "Chronograph",
+      "catalogVersion": "demo-1",
+      "orderPrefix": "DA",
+      "model": {
+        "kind": "glb",
+        "url": "/models/watch.glb",
+        "credit": "3D model: \"Chronograph Watch\" by Darmstadt Graphics Group and Eric Chadwick, based on work by graphiccompressor. CC BY 4.0, modified.",
+        "creditUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch"
+      },
+      "parts": [
+        {
+          "id": "bezel",
+          "label": "Bezel",
+          "materials": [
+            "Bezel Frame"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "BEZEL-STEEL",
+              "label": "Steel",
+              "look": {
+                "color": "#c9ccd0",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "steel",
+                "silver"
+              ]
+            },
+            {
+              "id": "gold",
+              "article": "BEZEL-GOLD",
+              "label": "Gold tone",
+              "look": {
+                "color": "#e2b565",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "gold",
+                "golden"
+              ]
+            },
+            {
+              "id": "rose",
+              "article": "BEZEL-ROSE",
+              "label": "Rose tone",
+              "look": {
+                "color": "#d99a7c",
+                "metalness": 1,
+                "roughness": 0.3
+              },
+              "keywords": [
+                "rose",
+                "rose gold"
+              ]
+            },
+            {
+              "id": "black",
+              "article": "BEZEL-BLACK",
+              "label": "Black",
+              "look": {
+                "color": "#1b1c1f",
+                "metalness": 0.7,
+                "roughness": 0.42
+              },
+              "keywords": [
+                "black"
+              ]
+            }
+          ],
+          "keywords": [
+            "bezel"
+          ]
+        },
+        {
+          "id": "hand-color",
+          "label": "Hand colour",
+          "materials": [
+            "Hand Color"
+          ],
+          "default": "white",
+          "options": [
+            {
+              "id": "white",
+              "article": "HANDS-WHITE",
+              "label": "White",
+              "look": {
+                "color": "#f2f2ee",
+                "metalness": 0,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "white"
+              ]
+            },
+            {
+              "id": "gold",
+              "article": "HANDS-GOLD",
+              "label": "Gold tone",
+              "look": {
+                "color": "#e2b565",
+                "metalness": 1,
+                "roughness": 0.3
+              },
+              "keywords": [
+                "gold",
+                "golden"
+              ]
+            },
+            {
+              "id": "orange",
+              "article": "HANDS-ORANGE",
+              "label": "Orange",
+              "look": {
+                "color": "#ee5a1c",
+                "metalness": 0,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "orange"
+              ]
+            },
+            {
+              "id": "green",
+              "article": "HANDS-GREEN",
+              "label": "Green",
+              "look": {
+                "color": "#4fbf7a",
+                "metalness": 0,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "green"
+              ]
+            }
+          ],
+          "keywords": [
+            "hands"
+          ]
+        },
+        {
+          "id": "strap-color",
+          "label": "Strap colour",
+          "materials": [
+            "Band Plastic"
+          ],
+          "default": "black",
+          "options": [
+            {
+              "id": "black",
+              "article": "STRAP-BLACK",
+              "label": "Black",
+              "look": {
+                "color": "#17181a",
+                "metalness": 0,
+                "roughness": 0.5
+              },
+              "keywords": [
+                "black"
+              ]
+            },
+            {
+              "id": "navy",
+              "article": "STRAP-NAVY",
+              "label": "Navy",
+              "look": {
+                "color": "#1d3155",
+                "metalness": 0,
+                "roughness": 0.5
+              },
+              "keywords": [
+                "navy",
+                "dark blue"
+              ]
+            },
+            {
+              "id": "forest",
+              "article": "STRAP-FOREST",
+              "label": "Forest",
+              "look": {
+                "color": "#1f4236",
+                "metalness": 0,
+                "roughness": 0.5
+              },
+              "keywords": [
+                "forest",
+                "dark green"
+              ]
+            },
+            {
+              "id": "sand",
+              "article": "STRAP-SAND",
+              "label": "Sand",
+              "look": {
+                "color": "#b9a27f",
+                "metalness": 0,
+                "roughness": 0.55
+              },
+              "keywords": [
+                "sand",
+                "beige"
+              ]
+            },
+            {
+              "id": "white",
+              "article": "STRAP-WHITE",
+              "label": "White",
+              "look": {
+                "color": "#e6e7e4",
+                "metalness": 0,
+                "roughness": 0.5
+              },
+              "keywords": [
+                "white"
+              ]
+            }
+          ],
+          "keywords": [
+            "strap",
+            "band"
+          ]
+        },
+        {
+          "id": "lining",
+          "label": "Strap lining",
+          "materials": [
+            "Band Carbon Fiber"
+          ],
+          "default": "carbon",
+          "options": [
+            {
+              "id": "carbon",
+              "article": "LINING-CARBON",
+              "label": "Carbon",
+              "look": {
+                "color": "#3a3d41",
+                "metalness": 0.8,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "carbon"
+              ]
+            },
+            {
+              "id": "gold",
+              "article": "LINING-GOLD",
+              "label": "Gold tone",
+              "look": {
+                "color": "#e2b565",
+                "metalness": 1,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "gold",
+                "golden"
+              ]
+            },
+            {
+              "id": "green",
+              "article": "LINING-GREEN",
+              "label": "Green",
+              "look": {
+                "color": "#2f7a5b",
+                "metalness": 0.8,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "green"
+              ]
+            },
+            {
+              "id": "red",
+              "article": "LINING-RED",
+              "label": "Red",
+              "look": {
+                "color": "#a3262a",
+                "metalness": 0.8,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "red"
+              ]
+            }
+          ],
+          "keywords": [
+            "strap lining",
+            "lining"
+          ]
+        },
+        {
+          "id": "crown",
+          "label": "Crown and pushers",
+          "materials": [
+            "Button Metal"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "CROWN-STEEL",
+              "label": "Steel",
+              "look": {
+                "color": "#c9ccd0",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "steel",
+                "silver"
+              ]
+            },
+            {
+              "id": "gold",
+              "article": "CROWN-GOLD",
+              "label": "Gold tone",
+              "look": {
+                "color": "#e2b565",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "gold",
+                "golden"
+              ]
+            },
+            {
+              "id": "rose",
+              "article": "CROWN-ROSE",
+              "label": "Rose tone",
+              "look": {
+                "color": "#d99a7c",
+                "metalness": 1,
+                "roughness": 0.3
+              },
+              "keywords": [
+                "rose",
+                "rose gold"
+              ]
+            },
+            {
+              "id": "black",
+              "article": "CROWN-BLACK",
+              "label": "Black",
+              "look": {
+                "color": "#1b1c1f",
+                "metalness": 0.7,
+                "roughness": 0.42
+              },
+              "keywords": [
+                "black"
+              ]
+            }
+          ],
+          "keywords": [
+            "crown",
+            "pushers",
+            "buttons"
+          ]
+        },
+        {
+          "id": "clasp",
+          "label": "Clasp",
+          "materials": [
+            "Clasp"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "CLASP-STEEL",
+              "label": "Steel",
+              "look": {
+                "color": "#c9ccd0",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "steel",
+                "silver"
+              ]
+            },
+            {
+              "id": "gold",
+              "article": "CLASP-GOLD",
+              "label": "Gold tone",
+              "look": {
+                "color": "#e2b565",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "gold",
+                "golden"
+              ]
+            },
+            {
+              "id": "rose",
+              "article": "CLASP-ROSE",
+              "label": "Rose tone",
+              "look": {
+                "color": "#d99a7c",
+                "metalness": 1,
+                "roughness": 0.3
+              },
+              "keywords": [
+                "rose",
+                "rose gold"
+              ]
+            },
+            {
+              "id": "black",
+              "article": "CLASP-BLACK",
+              "label": "Black",
+              "look": {
+                "color": "#1b1c1f",
+                "metalness": 0.7,
+                "roughness": 0.42
+              },
+              "keywords": [
+                "black"
+              ]
+            }
+          ],
+          "keywords": [
+            "clasp",
+            "buckle"
+          ]
+        },
+        {
+          "id": "case",
+          "label": "Case",
+          "role": "case",
+          "keywords": [
+            "case"
+          ],
+          "materials": [
+            "Backplate"
+          ],
+          "default": "c40",
+          "options": [
+            {
+              "id": "c40",
+              "article": "CASE-40",
+              "label": "40 mm",
+              "keywords": [
+                "40mm",
+                "40"
+              ],
+              "spec": {
+                "movementSeatMm": 26,
+                "dialSeatMm": 31.5,
+                "innerHeightMm": 8,
+                "lugWidthMm": 20,
+                "waterResistanceM": 100
+              }
+            },
+            {
+              "id": "c38",
+              "article": "CASE-38",
+              "label": "38 mm",
+              "keywords": [
+                "38mm",
+                "38"
+              ],
+              "spec": {
+                "movementSeatMm": 26,
+                "dialSeatMm": 29.5,
+                "innerHeightMm": 7,
+                "lugWidthMm": 18,
+                "waterResistanceM": 50
+              }
+            }
+          ]
+        },
+        {
+          "id": "movement",
+          "label": "Movement",
+          "role": "movement",
+          "keywords": [
+            "movement"
+          ],
+          "materials": [],
+          "default": "auto",
+          "options": [
+            {
+              "id": "auto",
+              "article": "MOV-AUTO",
+              "label": "Automatic with date",
+              "keywords": [
+                "automatic"
+              ],
+              "spec": {
+                "diameterMm": 25.6,
+                "heightMm": 4.6,
+                "hasDate": true
+              }
+            },
+            {
+              "id": "slim",
+              "article": "MOV-SLIM",
+              "label": "Slim hand-wound",
+              "keywords": [
+                "slim",
+                "hand wound",
+                "manual"
+              ],
+              "spec": {
+                "diameterMm": 23.3,
+                "heightMm": 2.5,
+                "hasDate": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "dial",
+          "label": "Dial",
+          "role": "dial",
+          "keywords": [
+            "dial"
+          ],
+          "materials": [
+            "Watch Face"
+          ],
+          "default": "date",
+          "options": [
+            {
+              "id": "date",
+              "article": "DIAL-DATE",
+              "label": "With date",
+              "keywords": [
+                "with date"
+              ],
+              "spec": {
+                "diametersMm": [
+                  31.5,
+                  29.5
+                ],
+                "thicknessMm": 0.4,
+                "hasDate": true
+              }
+            },
+            {
+              "id": "plain",
+              "article": "DIAL-PLAIN",
+              "label": "No date",
+              "keywords": [
+                "without date",
+                "plain"
+              ],
+              "spec": {
+                "diametersMm": [
+                  31.5,
+                  29.5
+                ],
+                "thicknessMm": 0.4,
+                "hasDate": false
+              }
+            },
+            {
+              "id": "enamel",
+              "article": "DIAL-ENAMEL",
+              "label": "Enamel, made to order",
+              "keywords": [
+                "enamel"
+              ],
+              "spec": {
+                "diametersMm": [
+                  31.5,
+                  29.5
+                ],
+                "hasDate": false
+              }
+            }
+          ]
+        },
+        {
+          "id": "hand-length",
+          "label": "Hand length",
+          "role": "hands",
+          "keywords": [
+            "hands"
+          ],
+          "materials": [],
+          "default": "long",
+          "options": [
+            {
+              "id": "long",
+              "article": "HANDS-L",
+              "label": "Long, 14 mm",
+              "keywords": [
+                "long"
+              ],
+              "spec": {
+                "minuteHandMm": 14
+              }
+            },
+            {
+              "id": "short",
+              "article": "HANDS-S",
+              "label": "Short, 12.5 mm",
+              "keywords": [
+                "short"
+              ],
+              "spec": {
+                "minuteHandMm": 12.5
+              }
+            }
+          ]
+        },
+        {
+          "id": "strap",
+          "label": "Strap type",
+          "role": "strap",
+          "keywords": [
+            "strap",
+            "band",
+            "bracelet"
+          ],
+          "materials": [],
+          "default": "rubber",
+          "options": [
+            {
+              "id": "rubber",
+              "article": "STRAP-RUBBER",
+              "label": "Rubber",
+              "keywords": [
+                "rubber"
+              ],
+              "spec": {
+                "widthsMm": [
+                  20,
+                  18
+                ],
+                "avoidWater": false
+              }
+            },
+            {
+              "id": "leather",
+              "article": "STRAP-LEATHER",
+              "label": "Leather",
+              "keywords": [
+                "leather"
+              ],
+              "spec": {
+                "widthsMm": [
+                  20,
+                  18
+                ],
+                "avoidWater": true
+              }
+            },
+            {
+              "id": "bracelet",
+              "article": "STRAP-BRACELET",
+              "label": "Steel bracelet",
+              "keywords": [
+                "bracelet",
+                "steel bracelet"
+              ],
+              "spec": {
+                "widthsMm": [
+                  20
+                ],
+                "avoidWater": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
