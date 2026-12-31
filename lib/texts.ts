@@ -21,7 +21,7 @@ const en = {
   styleUse: "Show this watch",
   look: "Look",
   construction: "Size and mechanics",
-  constructionHint: "The demo model has one shape, so these choices change the check but not the picture.",
+  constructionHint: "The movement is inside the case. Take the watch apart to see it.",
   doesNotFit: "Does not fit",
   copyLink: "Copy link",
   copied: "Link copied",
@@ -32,6 +32,8 @@ const en = {
   viewerLabel: "3D view of the watch. Drag to turn, scroll or pinch to zoom.",
   viewsLabel: "Camera view",
   views: { angle: "Angle", front: "Front", side: "Side", clasp: "Clasp" },
+  takeApart: "Take apart",
+  putTogether: "Put together",
   masterRoom: "Watchmaker room",
   toConfigurator: "Design a watch",
 

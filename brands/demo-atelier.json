@@ -580,7 +580,9 @@
           "default": "cognac",
           "skipWhen": {
             "partId": "strap",
-            "optionId": "bracelet"
+            "optionIds": [
+              "bracelet"
+            ]
           },
           "options": [
             {
@@ -938,11 +940,12 @@
     {
       "id": "chronograph",
       "name": "Chronograph",
-      "catalogVersion": "demo-1",
+      "catalogVersion": "demo-2",
       "orderPrefix": "DA",
       "model": {
         "kind": "glb",
         "url": "/models/watch.glb",
+        "dialName": "NAME",
         "credit": "3D model: \"Chronograph Watch\" by Darmstadt Graphics Group and Eric Chadwick, based on work by graphiccompressor. CC BY 4.0, modified.",
         "creditUrl": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch"
       },
@@ -951,7 +954,8 @@
           "id": "bezel",
           "label": "Bezel",
           "materials": [
-            "Bezel Frame"
+            "Case",
+            "Front Button"
           ],
           "default": "steel",
           "options": [
@@ -1013,6 +1017,122 @@
           ],
           "keywords": [
             "bezel"
+          ]
+        },
+        {
+          "id": "markers",
+          "label": "Markers",
+          "materials": [
+            "Markers"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "MARKERS-STEEL",
+              "label": "Steel",
+              "look": {
+                "color": "#c9ccd0",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "steel",
+                "silver"
+              ]
+            },
+            {
+              "id": "gold",
+              "article": "MARKERS-GOLD",
+              "label": "Gold tone",
+              "look": {
+                "color": "#e2b565",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "gold",
+                "golden"
+              ]
+            },
+            {
+              "id": "rose",
+              "article": "MARKERS-ROSE",
+              "label": "Rose tone",
+              "look": {
+                "color": "#d99a7c",
+                "metalness": 1,
+                "roughness": 0.3
+              },
+              "keywords": [
+                "rose",
+                "rose gold"
+              ]
+            },
+            {
+              "id": "white",
+              "article": "MARKERS-WHITE",
+              "label": "White",
+              "look": {
+                "color": "#f2f2ee",
+                "metalness": 0,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "white"
+              ]
+            },
+            {
+              "id": "orange",
+              "article": "MARKERS-ORANGE",
+              "label": "Orange",
+              "look": {
+                "color": "#ee5a1c",
+                "metalness": 0,
+                "roughness": 0.4
+              },
+              "keywords": [
+                "orange"
+              ]
+            }
+          ],
+          "keywords": [
+            "markers",
+            "numerals"
+          ]
+        },
+        {
+          "id": "hand-shape",
+          "label": "Hand shape",
+          "default": "sport",
+          "options": [
+            {
+              "id": "sport",
+              "article": "HANDS-SPORT",
+              "label": "Sport",
+              "keywords": [
+                "sport"
+              ]
+            },
+            {
+              "id": "baton",
+              "article": "HANDS-BATON",
+              "label": "Baton",
+              "keywords": [
+                "baton"
+              ]
+            },
+            {
+              "id": "dauphine",
+              "article": "HANDS-DAUPHINE",
+              "label": "Dauphine",
+              "keywords": [
+                "dauphine"
+              ]
+            }
+          ],
+          "keywords": [
+            "hands"
           ]
         },
         {
@@ -1085,7 +1205,9 @@
           "id": "strap-color",
           "label": "Strap colour",
           "materials": [
-            "Band Plastic"
+            "Band Plastic",
+            "Strap Ends",
+            "Crown Grip"
           ],
           "default": "black",
           "options": [
@@ -1161,7 +1283,13 @@
           "keywords": [
             "strap",
             "band"
-          ]
+          ],
+          "skipWhen": {
+            "partId": "strap",
+            "optionIds": [
+              "bracelet"
+            ]
+          }
         },
         {
           "id": "lining",
@@ -1228,13 +1356,20 @@
           "keywords": [
             "strap lining",
             "lining"
-          ]
+          ],
+          "skipWhen": {
+            "partId": "strap",
+            "optionIds": [
+              "leather",
+              "bracelet"
+            ]
+          }
         },
         {
           "id": "crown",
           "label": "Crown and pushers",
           "materials": [
-            "Button Metal"
+            "Crown"
           ],
           "default": "steel",
           "options": [
@@ -1301,10 +1436,78 @@
           ]
         },
         {
+          "id": "screws",
+          "label": "Screws",
+          "materials": [
+            "Screws"
+          ],
+          "default": "steel",
+          "options": [
+            {
+              "id": "steel",
+              "article": "SCREWS-STEEL",
+              "label": "Steel",
+              "look": {
+                "color": "#c9ccd0",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "steel",
+                "silver"
+              ]
+            },
+            {
+              "id": "gold",
+              "article": "SCREWS-GOLD",
+              "label": "Gold tone",
+              "look": {
+                "color": "#e2b565",
+                "metalness": 1,
+                "roughness": 0.28
+              },
+              "keywords": [
+                "gold",
+                "golden"
+              ]
+            },
+            {
+              "id": "rose",
+              "article": "SCREWS-ROSE",
+              "label": "Rose tone",
+              "look": {
+                "color": "#d99a7c",
+                "metalness": 1,
+                "roughness": 0.3
+              },
+              "keywords": [
+                "rose",
+                "rose gold"
+              ]
+            },
+            {
+              "id": "black",
+              "article": "SCREWS-BLACK",
+              "label": "Black",
+              "look": {
+                "color": "#1b1c1f",
+                "metalness": 0.7,
+                "roughness": 0.42
+              },
+              "keywords": [
+                "black"
+              ]
+            }
+          ],
+          "keywords": [
+            "screws"
+          ]
+        },
+        {
           "id": "clasp",
           "label": "Clasp",
           "materials": [
-            "Clasp"
+            "Buckle"
           ],
           "default": "steel",
           "options": [
@@ -1377,7 +1580,7 @@
             "case"
           ],
           "materials": [
-            "Backplate"
+            "Case Back"
           ],
           "default": "c40",
           "options": [
@@ -1394,7 +1597,8 @@
                 "dialSeatMm": 31.5,
                 "innerHeightMm": 8,
                 "lugWidthMm": 20,
-                "waterResistanceM": 100
+                "waterResistanceM": 100,
+                "outerMm": 40
               }
             },
             {
@@ -1410,7 +1614,8 @@
                 "dialSeatMm": 29.5,
                 "innerHeightMm": 7,
                 "lugWidthMm": 18,
-                "waterResistanceM": 50
+                "waterResistanceM": 50,
+                "outerMm": 38
               }
             }
           ]

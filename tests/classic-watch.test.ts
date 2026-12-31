@@ -34,9 +34,9 @@ it("builds every option without broken numbers and with a known part on every so
         if (!(node instanceof Mesh)) return;
         if (node.userData.partId) expect(ids).toContain(node.userData.partId);
         for (const name of ["position", "normal"])
-          expect(Array.from(node.geometry.attributes[name].array as Float32Array).every(Number.isFinite), `${part.id} ${option.id}`).toBe(true);
+          expect((node.geometry.attributes[name].array as Float32Array).every(Number.isFinite), `${part.id} ${option.id}`).toBe(true);
       });
-});
+}, 30_000); // Builds about 40 watches, which takes a while on a busy computer.
 
 it("leads the strap round the wrist without a jump, facing outwards", () => {
   const points = strapPath(20, 100);

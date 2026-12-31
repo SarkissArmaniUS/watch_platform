@@ -11,6 +11,8 @@ Check sections A-D on the **Chronograph** watch (the switch is at the top of the
 - [ ] **A3.** The bezel, hand and strap colours change on the model.
 - [ ] **A4.** Clicking the bezel on the model highlights Bezel in the list.
 - [ ] **A5.** Copy link: the link opens the same build in a new tab.
+- [ ] **A6.** Take apart spreads the watch into parts, and Put together brings it back.
+- [ ] **A7.** Strap type and Hand shape change the watch on the model, and the dial says NAME.
 
 ## B. Compatibility
 

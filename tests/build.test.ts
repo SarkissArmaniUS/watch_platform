@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { brandFiles } from "@/brands";
 import { brandSchema, productSchema } from "@/lib/brand";
-import { baseMaterialName, buildQuery, defaultBuild, parseBuild } from "@/lib/build";
+import { buildQuery, defaultBuild, parseBuild } from "@/lib/build";
 
 const products = Object.values(brandFiles).flatMap((file) => brandSchema.parse(file).products);
 
@@ -11,7 +11,7 @@ describe.each(products)("$name", (product) => {
     if (product.model.kind !== "glb") return;
     const glb = readFileSync(`public${product.model.url}`);
     const gltf = JSON.parse(glb.subarray(20, 20 + glb.readUInt32LE(12)).toString("utf8"));
-    const names = new Set(gltf.materials.map((m: { name: string }) => baseMaterialName(m.name)));
+    const names = new Set(gltf.materials.map((m: { name: string }) => m.name));
     for (const part of product.parts) for (const name of part.materials) expect(names).toContain(name);
   });
 

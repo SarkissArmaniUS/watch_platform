@@ -29,13 +29,13 @@ const crisp = (geometry: BufferGeometry, angle = 0.45): BufferGeometry => {
   return result;
 };
 
-function plate(shape: Shape, depth: number, bevel: number, curveSegments = 24): BufferGeometry {
+export function plate(shape: Shape, depth: number, bevel: number, curveSegments = 24): BufferGeometry {
   return new ExtrudeGeometry(shape, {
     depth: Math.max(0.01, depth - 2 * bevel), bevelThickness: bevel, bevelSize: bevel, bevelOffset: -bevel, bevelSegments: 3, curveSegments,
   }).translate(0, 0, bevel);
 }
 
-function merged(list: BufferGeometry[]): BufferGeometry {
+export function merged(list: BufferGeometry[]): BufferGeometry {
   const flat = list.map((g) => {
     const plain = g.index ? g.toNonIndexed() : g;
     for (const name of Object.keys(plain.attributes)) if (name !== "position" && name !== "normal") plain.deleteAttribute(name);
@@ -202,7 +202,7 @@ function dialTexture(print: DialPrint): CanvasTexture {
 
 /* ---------- hands ---------- */
 
-function handShape(kind: string, length: number, width: number): Shape {
+export function handShape(kind: string, length: number, width: number): Shape {
   const s = new Shape();
   const tail = -length * 0.16;
   if (kind === "dauphine")
@@ -366,7 +366,7 @@ export function buildClassicWatch(product: Product, build: Build, brandName: str
   return root;
 }
 
-type Add = (partId: string, geometry: BufferGeometry, material: Material, z?: number) => Mesh;
+export type Add = (partId: string, geometry: BufferGeometry, material: Material, z?: number) => Mesh;
 
 /** Mirroring turns triangles inside out, so their corners are put back in order. */
 function flip(geometry: BufferGeometry): void {
@@ -382,7 +382,7 @@ function flip(geometry: BufferGeometry): void {
 }
 
 /** What the glass back shows: a plate, bridges, wheels, and a rotor on the automatic one. */
-function addMovement(add: Add, automatic: boolean, radius: number, steel: Material): void {
+export function addMovement(add: Add, automatic: boolean, radius: number, steel: Material): void {
   const brass = new MeshStandardMaterial({ color: "#c9a24f", metalness: 1, roughness: 0.35 });
   const ruby = new MeshStandardMaterial({ color: "#b3203c", metalness: 0, roughness: 0.15 });
   const z = BACK_Z + 0.9;
@@ -413,7 +413,7 @@ function addMovement(add: Add, automatic: boolean, radius: number, steel: Materi
   add("movement", new RingGeometry(0, radius + 0.4, 64), glass, BACK_Z + 0.1).raycast = () => {};
 }
 
-function addStrap(
+export function addStrap(
   add: Add, kind: string, R: number, lug: number, look: NonNullable<Option["look"]>, polished: Material, brushed: Material,
 ): void {
   if (kind === "bracelet") {
