@@ -107,7 +107,7 @@ export function suggest(product: Product, build: Build, palette: string[]): Sugg
   // A coloured strap needs a strap that takes colour, and the whole has to pass the rules.
   const skip = part(slots.strap).skipWhen;
   const base = { ...build };
-  if (skip && selectedOption(part(skip.partId), build).id === skip.optionId) base[skip.partId] = part(skip.partId).default;
+  if (skip && skip.optionIds.includes(selectedOption(part(skip.partId), build).id)) base[skip.partId] = part(skip.partId).default;
   const start = checkBuild(product, base).result === "possible" ? base : { ...defaultBuild(product) };
 
   const neutral = [...dials].sort((a, b) => {

@@ -1,12 +1,12 @@
 "use client";
 
 import { CameraControls, Environment, Html, Lightformer, useGLTF } from "@react-three/drei";
-import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { Mesh, MeshStandardMaterial } from "three";
 import { brand, texts } from "@/brands";
 import type { Product } from "@/lib/brand";
-import { baseMaterialName, selectedOption, type Build } from "@/lib/build";
+import type { Build } from "@/lib/build";
+import { Chronograph } from "@/lib/chronograph";
 import { buildClassicWatch, disposeWatch } from "@/lib/classic-watch";
 
 type ViewName = keyof typeof texts.views;
@@ -24,6 +24,8 @@ export type ViewerProps = {
 
 /** Middle of each kind of watch, in scene units. */
 const TARGETS = { glb: [0, -0.3, -1.7], classic: [0, -0.35, -2.45] } as const;
+/** The parts spread out to both sides of the case, so the camera steps back and looks more from the side. */
+const APART_VIEW = { target: [0, 0, -1.9], angle: [0.9, 0.4, 0.72], distance: 1.6 } as const;
 /** Direction from the watch to the camera, and the distance on a square or wider screen. */
 const VIEWS: Record<ViewName, { from: [number, number, number]; distance: number }> = {
   angle: { from: [0.62, 0.3, 0.8], distance: 15.5 },
@@ -55,80 +57,52 @@ function ClassicWatch({ product, build, onPick, onReady }: WatchProps) {
   return <primitive object={model} scale={MM} onClick={(e: ThreeEvent<MouseEvent>) => report(e, e.object.userData.partId ?? null, onPick)} />;
 }
 
-function GlbWatch({ product, url, build, onPick, onReady }: WatchProps & { url: string }) {
+function GlbWatch({ product, url, dialName, build, apart, onPick, onReady }: WatchProps & { url: string; dialName: string; apart: boolean }) {
   const { scene } = useGLTF(url, false, true);
-  const partOfMaterial = useMemo(
-    () => new Map(product.parts.flatMap((p) => p.materials.map((m) => [m, p.id] as const))),
-    [product],
-  );
   const invalidate = useThree((s) => s.invalidate);
+  const watch = useMemo(() => new Chronograph(scene, product), [scene, product]);
+  const amount = useRef(0);
 
-  // Own copies of the materials, grouped by the name the catalogue uses.
-  const { model, materials } = useMemo(() => {
-    const model = scene.clone(true);
-    const materials = new Map<string, MeshStandardMaterial>();
-    model.traverse((node) => {
-      if (!(node instanceof Mesh)) return;
-      const name = baseMaterialName((node.material as MeshStandardMaterial).name);
-      let material = materials.get(name);
-      if (!material) {
-        // Real refraction needs a second render of the scene, so the glass is a clear film instead.
-        material =
-          name === "Glass Face"
-            ? new MeshStandardMaterial({ color: "#ffffff", transparent: true, opacity: 0.06, roughness: 0.05, depthWrite: false })
-            : (node.material as MeshStandardMaterial).clone();
-        material.name = name;
-        materials.set(name, material);
-      }
-      node.material = material;
-    });
-    return { model, materials };
-  }, [scene]);
-
-  useEffect(() => () => materials.forEach((m) => m.dispose()), [materials]);
-  useEffect(onReady, [onReady]);
-
+  useEffect(() => () => watch.dispose(), [watch]);
   useEffect(() => {
-    for (const part of product.parts) {
-      const look = selectedOption(part, build).look;
-      if (!look) continue;
-      for (const name of part.materials) {
-        const material = materials.get(name);
-        if (!material) continue;
-        material.color.set(look.color);
-        material.metalness = look.metalness;
-        material.roughness = look.roughness;
-      }
-    }
+    watch.apply(build, dialName);
     invalidate();
-  }, [product, build, materials, invalidate]);
+  }, [watch, build, dialName, invalidate]);
+  useEffect(onReady, [onReady]);
+  useEffect(() => invalidate(), [apart, invalidate]);
 
-  function pick(event: ThreeEvent<MouseEvent>) {
-    const mesh = event.object as Mesh;
-    const name = (mesh.material as MeshStandardMaterial).name;
-    if (name === "Glass Face") return; // look through the glass
-    report(event, partOfMaterial.get(name) ?? null, onPick);
-  }
+  useFrame((_, delta) => {
+    const goal = apart ? 1 : 0;
+    if (amount.current === goal) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = Math.min(delta, 0.05) / 0.9;
+    amount.current = still ? goal : apart ? Math.min(1, amount.current + step) : Math.max(0, amount.current - step);
+    const t = amount.current;
+    watch.takeApart(t * t * (3 - 2 * t));
+    invalidate();
+  });
 
-  return <primitive object={model} onClick={pick} />;
+  return <primitive object={watch.root} onClick={(e: ThreeEvent<MouseEvent>) => report(e, e.object.userData.partId ?? null, onPick)} />;
 }
 
-function Camera({ view, target }: { view: { name: ViewName; n: number }; target: readonly [number, number, number] }) {
+function Camera({ view, target: whole, apart }: { view: { name: ViewName; n: number }; target: readonly [number, number, number]; apart: boolean }) {
   const controls = useRef<CameraControls>(null);
   const aspect = useThree((s) => s.size.width / s.size.height);
   // On a low stage the view buttons take a larger share, so the watch steps back.
   const low = useThree((s) => s.size.height < 480);
 
   useEffect(() => {
-    const { from, distance } = VIEWS[view.name];
+    const target = apart ? APART_VIEW.target : whole;
+    const from = apart && view.name === "angle" ? APART_VIEW.angle : VIEWS[view.name].from;
+    const distance = VIEWS[view.name].distance * (apart ? APART_VIEW.distance : 1);
     const length = Math.hypot(...from);
     const d = (distance * (low ? 1.2 : 1.05)) / Math.min(1, aspect);
     const [x, y, z] = from.map((v, i) => target[i]! + (v / length) * d) as [number, number, number];
     const still = view.n === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     void controls.current?.setLookAt(x, y, z, ...target, !still);
-  }, [view, target, aspect, low]);
+  }, [view, whole, apart, aspect, low]);
 
-  return <CameraControls ref={controls} makeDefault minDistance={5} maxDistance={32} truckSpeed={0} />;
+  return <CameraControls ref={controls} makeDefault minDistance={5} maxDistance={70} truckSpeed={0} />;
 }
 
 function Studio() {
@@ -168,6 +142,9 @@ export default function Viewer({ product, build, onPick, pins = [], fallback, lo
   const [supported] = useState(hasWebgl);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<{ name: ViewName; n: number }>({ name: "angle", n: 0 });
+  const [apart, setApart] = useState(false);
+  const canTakeApart = product.model.kind === "glb";
+  const isApart = canTakeApart && apart;
   const onReady = useMemo(() => () => setReady(true), []);
   if (!supported) return fallback;
 
@@ -177,20 +154,29 @@ export default function Viewer({ product, build, onPick, pins = [], fallback, lo
       <Canvas
         frameloop="demand"
         dpr={[1, 2]}
-        camera={{ fov: 30, near: 0.5, far: 80, position: [8, 4, 10] }}
+        camera={{ fov: 30, near: 0.5, far: 120, position: [8, 4, 10] }}
         data-ready={ready}
         className="touch-none"
       >
         <directionalLight position={[4, 7, 8]} intensity={1.4} />
-        <Camera view={view} target={TARGETS[product.model.kind]} />
+        <Camera view={view} target={TARGETS[product.model.kind]} apart={isApart} />
         <Suspense fallback={null}>
           <Studio />
           {product.model.kind === "glb" ? (
-            <GlbWatch product={product} url={product.model.url} build={build} onPick={onPick} onReady={onReady} />
+            <GlbWatch
+              product={product}
+              url={product.model.url}
+              dialName={product.model.dialName}
+              build={build}
+              apart={isApart}
+              // A place on a part that has moved says nothing about the finished watch.
+              onPick={(partId, at) => onPick?.(partId, isApart ? null : at)}
+              onReady={onReady}
+            />
           ) : (
             <ClassicWatch product={product} build={build} onPick={onPick} onReady={onReady} />
           )}
-          {pins.map((pin) => (
+          {!isApart && pins.map((pin) => (
             <Html key={pin.label} position={pin.at} center zIndexRange={[5, 0]} className="pointer-events-none">
               <span className="grid size-6 place-items-center rounded-full bg-accent text-xs font-semibold text-panel ring-2 ring-panel">
                 {pin.label}
@@ -199,22 +185,32 @@ export default function Viewer({ product, build, onPick, pins = [], fallback, lo
           ))}
         </Suspense>
       </Canvas>
-      <div
-        role="group"
-        aria-label={texts.viewsLabel}
-        className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 rounded-full bg-panel p-1 @2xl:bottom-7"
-      >
-        {(Object.keys(texts.views) as ViewName[]).map((name) => (
+      <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5 whitespace-nowrap @2xl:bottom-7">
+        <div role="group" aria-label={texts.viewsLabel} className="flex rounded-full bg-panel p-1">
+          {(Object.keys(texts.views) as ViewName[]).map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={view.name === name}
+              onClick={() => setView((v) => ({ name, n: v.n + 1 }))}
+              className="min-h-10 cursor-pointer rounded-full px-2.5 text-sm text-muted aria-pressed:bg-ink aria-pressed:text-panel @sm:px-4"
+            >
+              {texts.views[name]}
+            </button>
+          ))}
+        </div>
+        {canTakeApart && (
           <button
-            key={name}
             type="button"
-            aria-pressed={view.name === name}
-            onClick={() => setView((v) => ({ name, n: v.n + 1 }))}
-            className="min-h-10 cursor-pointer rounded-full px-3 text-sm text-muted aria-pressed:bg-ink aria-pressed:text-panel @sm:px-4"
+            onClick={() => {
+              setApart(!apart);
+              setView((v) => ({ name: "angle", n: v.n + 1 }));
+            }}
+            className="min-h-10 cursor-pointer rounded-full bg-panel px-3 text-sm font-medium @sm:px-4"
           >
-            {texts.views[name]}
+            {apart ? texts.putTogether : texts.takeApart}
           </button>
-        ))}
+        )}
       </div>
     </Catch>
   );

@@ -171,7 +171,7 @@ A separate folder for each company: name, logo, colours, texts, parts catalogue 
 | Hand shape | leaf, baton, dauphine |
 | Strap | leather or rubber in 8 colours, steel bracelet |
 
-**Chronograph** is made from a ready-made model (`public/models/watch.glb`, source in `assets/source`). Only its colours change. Its shape looks like a Casio G-Shock, so **it is better not to show it to Swiss companies**. The authors are credited in `ATTRIBUTION.md` and on the site.
+**Chronograph** is made from a ready-made model (`public/models/watch.glb`). It is split into 24 parts, and the **Take apart** button spreads them out. The strap (rubber, leather, bracelet), hand shape and length, case size, date display and movement change on the model, together with the colours. The movement, the leather strap, the bracelet and the other hands are drawn in code (`lib/chronograph.ts`). The dial says NAME instead of a brand; change `dialName` in the catalogue to replace it. `assets/source/chronograph-parts.glb` holds the parts of the ready-made model as separate objects for Blender. Its shape looks like a Casio G-Shock, so **it is better not to show it to Swiss companies**. The authors are credited in `ATTRIBUTION.md` and on the site.
 
 ## Matching a style
 

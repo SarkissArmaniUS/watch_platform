@@ -28,8 +28,5 @@ export const activeParts = (product: Product, build: Build): Part[] =>
   product.parts.filter((part) => {
     const skip = part.skipWhen;
     const other = skip && product.parts.find((p) => p.id === skip.partId);
-    return !other || selectedOption(other, build).id !== skip.optionId;
+    return !other || !skip.optionIds.includes(selectedOption(other, build).id);
   });
-
-/** "Bezel Frame Gold" -> "Bezel Frame": the GLB names colour variants with a suffix. */
-export const baseMaterialName = (name: string): string => name.replace(/ (Gold|Green|Red)$/, "");

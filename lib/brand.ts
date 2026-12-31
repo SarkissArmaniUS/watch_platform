@@ -54,16 +54,23 @@ const partSchema = z.object({
   role: z.enum(roles).optional(),
   /** Words a customer may use for this part. */
   keywords: z.array(z.string().min(1)).default([]),
-  /** Material names in the GLB, without the colour variant suffix. Only for a product with a GLB. */
+  /** Material names in the GLB that take the colour of this part. Only for a product with a GLB. */
   materials: z.array(z.string().min(1)).default([]),
   /** The part has no meaning while another part has this option, like the colour of a strap on a steel bracelet. */
-  skipWhen: z.object({ partId: id, optionId: id }).optional(),
+  skipWhen: z.object({ partId: id, optionIds: z.array(id).min(1) }).optional(),
   options: z.array(optionSchema).min(2),
   default: id,
 });
 
 const modelSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("glb"), url: z.string().startsWith("/models/"), credit: z.string(), creditUrl: z.url() }),
+  /** Parts of a GLB, put together by lib/chronograph.ts. `dialName` is printed on the dial. */
+  z.object({
+    kind: z.literal("glb"),
+    url: z.string().startsWith("/models/"),
+    dialName: z.string().max(12),
+    credit: z.string(),
+    creditUrl: z.url(),
+  }),
   /** Drawn by lib/classic-watch.ts from the sizes in the catalogue. */
   z.object({ kind: z.literal("classic") }),
 ]);
@@ -96,7 +103,8 @@ export const productSchema = z
       unique(part.options.map((o) => o.id), `option id in ${part.id}`);
       if (!part.options.some((o) => o.id === part.default)) fail(`Unknown default in ${part.id}`);
       const skip = part.skipWhen;
-      if (skip && !product.parts.find((p) => p.id === skip.partId)?.options.some((o) => o.id === skip.optionId))
+      const others = skip && product.parts.find((p) => p.id === skip.partId)?.options.map((o) => o.id);
+      if (skip && !skip.optionIds.every((optionId) => others?.includes(optionId)))
         fail(`Unknown skipWhen in ${part.id}`);
     }
   });
