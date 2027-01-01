@@ -5,7 +5,7 @@ Do this after the code is on GitHub and the check in the **Actions** tab is gree
 1. Open https://vercel.com/new and sign in with GitHub.
 2. Give Vercel access only to the `watch_platform` repository and click **Import**.
 3. Framework Preset should be detected as **Next.js**. Leave everything else as it is.
-4. To show only our own Classic watch, open **Environment Variables** and add `NEXT_PUBLIC_PRODUCTS` with the value `classic`.
+4. To show only our own Classic watch, open **Environment Variables** and add `NEXT_PUBLIC_PRODUCTS` with the value `classic`. To hide the shop, add `NEXT_PUBLIC_SHOP` with the value `off`.
 5. Click **Deploy**.
 
 After that, every push to `main` is published automatically, and every branch gets its own test link.

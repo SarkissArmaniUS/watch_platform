@@ -1,5 +1,5 @@
-import { Configurator } from "@/components/Configurator";
+import { HomePage } from "@/components/HomePage";
 
 export default function Page() {
-  return <Configurator />;
+  return <HomePage />;
 }

@@ -21,15 +21,21 @@ Open http://localhost:3000.
 
 ## Pages
 
-- `/`: configurator, check and sending the order.
+- `/`: home page with the collections and styles.
+- `/design`: design studio: the 3D watch, its parts, the check and sending the order. Older links like `/?watch=classic` lead here.
+- `/watches`: the shop: watches of well-known brands, to order as they are or to customise. `/watches/<id>` is one watch.
+- `/request?id=SH-0001`: a shop order or customisation as the customer sees it.
 - `/order?id=DA-0001`: the order as the customer sees it.
-- `/master`: the watchmaker room.
+- `/master`: the watchmaker room, with the tabs 3D designs and Shop.
 
 Orders are stored only in the browser where they were created.
 
 ## Where to change things
 
-- `brands/demo-atelier.json`: name, colours, parts, their sizes and the words used in requests.
+- `brands/demo-atelier.json`: name, colours, pictures on the home page, parts, their sizes and the words used in requests.
+- `brands/shop.json`: watches in the shop: names, demo prices, details and photo credits. The photos are in `public/images/shop/`.
+- `components/HomePage.tsx`: the home page. `components/SiteHeader.tsx`: the top bar and the menu.
+- `public/images/`: pictures of the home page.
 - `lib/rules.ts`: compatibility rules.
 - `lib/texts.ts`: all texts on the site.
 - `lib/classic-watch.ts`: the Classic watch, built in code from the sizes in the catalogue.
@@ -42,3 +48,7 @@ Orders are stored only in the browser where they were created.
 
 - **Classic:** our own watch, built in code. It can be shown to companies.
 - **Chronograph:** a temporary ready-made model that looks like a Casio G-Shock, split into parts that can be swapped. The name on its dial is `dialName` in the catalogue. To hide it before a presentation, set `NEXT_PUBLIC_PRODUCTS=classic`.
+
+## The shop
+
+The prices are made up and nothing is sold. Photos are under free licences and credited on the page of the watch. Most watches show a drawing until their photo is added: `public/images/shop/ATTRIBUTION.md` has the links and the steps. We are not connected with the brands shown, so hide the shop before a presentation to a watch company: set `NEXT_PUBLIC_SHOP=off`.

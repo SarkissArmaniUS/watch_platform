@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { texts } from "@/brands";
-import { Button, fieldClass } from "./ui";
+import { Button, fieldClass, Icon } from "./ui";
 
 export function SendDialog({ disabled, onSend }: { disabled: boolean; onSend: (customer: { name: string; email: string }) => string | null }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -17,7 +17,7 @@ export function SendDialog({ disabled, onSend }: { disabled: boolean; onSend: (c
   return (
     <>
       <Button kind="main" disabled={disabled} onClick={() => dialog.current?.showModal()}>
-        {texts.send}
+        {texts.send} <Icon name="arrow" />
       </Button>
       <dialog
         ref={dialog}
@@ -25,7 +25,7 @@ export function SendDialog({ disabled, onSend }: { disabled: boolean; onSend: (c
         className="m-auto w-[min(26rem,calc(100vw-2rem))] rounded-2xl bg-panel p-6 text-ink backdrop:bg-ink/50"
       >
         <form onSubmit={submit}>
-          <h2 id="send-title" className="text-lg font-semibold">
+          <h2 id="send-title" className="text-2xl font-semibold tracking-tight">
             {texts.sendTitle}
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">{texts.sendHint}</p>

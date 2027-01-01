@@ -19,6 +19,15 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Links to a watch from before the home page existed.
+  async redirects() {
+    return ["watch", "order"].map((key) => ({
+      source: "/",
+      has: [{ type: "query" as const, key }],
+      destination: "/design",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       {

@@ -213,7 +213,7 @@ function nameMaterial(name: string): MeshStandardMaterial {
   g.fillStyle = "#ffffff";
   g.textAlign = "center";
   g.textBaseline = "middle";
-  g.font = '700 128px "Archivo Variable", Arial, sans-serif';
+  g.font = '700 128px "Manrope Variable", Arial, sans-serif';
   g.fillText(name, 256, 82, 500);
   const map = new CanvasTexture(canvas);
   map.colorSpace = SRGBColorSpace;

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { CSSProperties, ReactNode } from "react";
-import "@fontsource-variable/archivo";
+import "@fontsource-variable/manrope";
 import "./globals.css";
 import { brand } from "@/brands";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: `${brand.name}: ${brand.title}`,
@@ -15,7 +16,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   ) as CSSProperties;
   return (
     <html lang={brand.language} style={vars}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="flex min-h-svh flex-col font-sans antialiased">
+        <SiteHeader />
+        {children}
+      </body>
     </html>
   );
 }

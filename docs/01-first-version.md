@@ -6,7 +6,7 @@ Date: 31 December 2026. Status: draft for review.
 
 A demo to show to small watch companies. The customer builds a watch from the company's parts, sees it in 3D and learns at once whether it can be made. The finished build goes to the watchmaker, who approves it or sends it back.
 
-The brand in the demo is made up. Working name: **Demo Atelier** (replace it with your own).
+The brand in the demo is made up. The name on the site is **NAME** until a company's name takes its place (`name` in `brands/demo-atelier.json`).
 
 ## What makes it different
 
@@ -172,6 +172,24 @@ A separate folder for each company: name, logo, colours, texts, parts catalogue 
 | Strap | leather or rubber in 8 colours, steel bracelet |
 
 **Chronograph** is made from a ready-made model (`public/models/watch.glb`). It is split into 24 parts, and the **Take apart** button spreads them out. The strap (rubber, leather, bracelet), hand shape and length, case size, date display and movement change on the model, together with the colours. The movement, the leather strap, the bracelet and the other hands are drawn in code (`lib/chronograph.ts`). The dial says NAME instead of a brand; change `dialName` in the catalogue to replace it. `assets/source/chronograph-parts.glb` holds the parts of the ready-made model as separate objects for Blender. Its shape looks like a Casio G-Shock, so **it is better not to show it to Swiss companies**. The authors are credited in `ATTRIBUTION.md` and on the site.
+
+## Design
+
+The look comes from the Figma Make file "Custom Watch Platform": white and stone backgrounds, one green accent, the Manrope font, round buttons. The colours are in `brands/demo-atelier.json`, so a company can have its own.
+
+- The home page and the photos follow the design. The Chronograph photo shows another watch than the 3D model behind it; replace one of them before a presentation.
+- The design studio, the order page and the watchmaker room keep all their functions. Parts are grouped into six tabs (`group` in the catalogue).
+- Find out where the photos in `public/images/` come from and whether they may be used before the site is offered to a company.
+
+## The shop
+
+`/watches` shows real watches of well-known brands next to our own Classic. Every watch can be ordered as it is or customised.
+
+- **Order:** the customer leaves a name and email, and the watchmaker confirms or declines.
+- **Customise:** the customer picks ideas (strap, engraving, dial, hands, bezel) or describes their own. The watchmaker answers with a price, and the customer accepts or refuses. Our own Classic is changed at once, in 3D.
+- The customer can ask for work on a watch they already have. Changing a branded watch for its owner and selling a changed branded watch are different things in law: see the note under the form, and ask a lawyer before doing this for real.
+- Prices are made up, nothing is sold and nothing is sent. The photos have free licences and are credited.
+- Hide the shop before a presentation to a watch company: `NEXT_PUBLIC_SHOP=off`.
 
 ## Matching a style
 

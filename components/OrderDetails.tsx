@@ -90,7 +90,7 @@ export function History({ order, shown, onShow }: { order: Order; shown: number;
               type="button"
               aria-current={v.n === shown}
               onClick={() => onShow(v.n)}
-              className="-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer gap-3 rounded-lg px-3 py-2 text-left hover:bg-page/60 aria-[current=true]:bg-page/60"
+              className="-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer gap-3 rounded-lg px-3 py-2 text-left hover:bg-page aria-[current=true]:bg-page"
             >
               <span className="w-5 shrink-0 tabular-nums text-muted">{v.n}</span>
               <span className="min-w-0 flex-1 break-words">

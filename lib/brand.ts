@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const hex = z.string().regex(/^#[0-9a-f]{6}$/i);
 const id = z.string().regex(/^[a-z][a-z0-9-]*$/);
+const image = z.string().startsWith("/images/");
 const mm = z.number().positive().max(100);
 
 /** What the option looks like on the 3D model. */
@@ -47,9 +48,14 @@ const optionSchema = z.object({
 export const roles = ["case", "movement", "dial", "hands", "strap"] as const;
 export type Role = (typeof roles)[number];
 
+/** The tabs of the design studio. A part is listed under one of them. */
+export const groups = ["case", "dial", "markers", "hands", "strap", "movement"] as const;
+export type Group = (typeof groups)[number];
+
 const partSchema = z.object({
   id,
   label: z.string().min(1),
+  group: z.enum(groups),
   /** The part the compatibility rules read for this role. */
   role: z.enum(roles).optional(),
   /** Words a customer may use for this part. */
@@ -79,6 +85,8 @@ export const productSchema = z
   .object({
     id,
     name: z.string().min(1),
+    /** The card on the home page, and the parts it opens with when they are not the usual ones. */
+    card: z.object({ image, line: z.string(), start: z.record(id, id).default({}) }),
     catalogVersion: z.string().min(1),
     orderPrefix: z.string().regex(/^[A-Z]{2,4}$/),
     model: modelSchema,
@@ -99,6 +107,8 @@ export const productSchema = z
       if (!product.parts.find((p) => p.id === partId)?.options.every((o) => o.look)) fail(`styleParts needs colours in ${partId}`);
     for (const role of roles)
       if (product.parts.filter((p) => p.role === role).length !== 1) fail(`Exactly one part needs the role ${role}`);
+    for (const [partId, optionId] of Object.entries(product.card.start))
+      if (!product.parts.find((p) => p.id === partId)?.options.some((o) => o.id === optionId)) fail(`Unknown card start ${partId}`);
     for (const part of product.parts) {
       unique(part.options.map((o) => o.id), `option id in ${part.id}`);
       if (!part.options.some((o) => o.id === part.default)) fail(`Unknown default in ${part.id}`);
@@ -115,9 +125,17 @@ export const brandSchema = z.object({
   language: z.enum(["en"]),
   colors: z.object({ page: hex, panel: hex, ink: hex, muted: hex, accent: hex }),
   intro: z.string(),
-  /** Ready-made palettes, main colour first. */
+  /** Ready-made palettes, main colour first. `start` is the one the home page opens. */
   styles: z.array(
-    z.object({ id, label: z.string(), items: z.array(z.object({ id, label: z.string(), palette: z.array(hex).min(2).max(5) })).min(1) }),
+    z
+      .object({
+        id,
+        label: z.string(),
+        image,
+        start: id,
+        items: z.array(z.object({ id, label: z.string(), palette: z.array(hex).min(2).max(5) })).min(1),
+      })
+      .refine((style) => style.items.some((item) => item.id === style.start), "Unknown start in a style"),
   ),
   /** The first one opens by default. */
   products: z

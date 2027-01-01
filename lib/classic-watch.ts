@@ -173,7 +173,7 @@ function dialTexture(print: DialPrint): CanvasTexture {
   }
   g.textAlign = "center";
   g.textBaseline = "middle";
-  const font = (weight: number, height: number) => `${weight} ${height * mm}px "Archivo Variable", Arial, sans-serif`;
+  const font = (weight: number, height: number) => `${weight} ${height * mm}px "Manrope Variable", Arial, sans-serif`;
   if (print.numerals) {
     g.font = font(500, 2.9);
     for (let h = 1; h <= 12; h++) {
