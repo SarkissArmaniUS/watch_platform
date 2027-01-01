@@ -15,7 +15,7 @@ export function RequestBox() {
   const answers = asked ? answerRequest(product, build, asked) : [];
 
   return (
-    <section className="mt-8 border-t border-ink/15 pt-6">
+    <section className="mt-6 border-t border-ink/15 pt-5">
       <h2 className="font-semibold">{texts.requestTitle}</h2>
       <p className="mt-1 text-sm leading-relaxed text-muted">{texts.requestHint}</p>
       <form
@@ -77,7 +77,7 @@ export function RequestBox() {
         })}
       </ul>
       {requests.length > 0 && (
-        <div className="mt-5 rounded-xl bg-page/60 p-4 text-sm">
+        <div className="mt-5 rounded-xl bg-page p-4 text-sm">
           <h3 className="font-medium">{texts.requestKept}</h3>
           <ul className="mt-1">
             {requests.map((request) => (

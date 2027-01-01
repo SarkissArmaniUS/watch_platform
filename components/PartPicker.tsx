@@ -6,6 +6,7 @@ import type { Part } from "@/lib/brand";
 import { selectedOption } from "@/lib/build";
 import { wouldConflict } from "@/lib/rules";
 import { useWatch } from "@/lib/store";
+import { Icon } from "./ui";
 
 export function PartPicker({ part }: { part: Part }) {
   const ref = useRef<HTMLFieldSetElement>(null);
@@ -20,48 +21,33 @@ export function PartPicker({ part }: { part: Part }) {
   }, [active]);
 
   return (
-    <fieldset
-      ref={ref}
-      data-active={active}
-      className="-mx-3 scroll-mt-[44svh] scroll-mb-24 rounded-xl px-3 py-3 data-[active=true]:bg-page/60 lg:scroll-mt-4"
-    >
-      <legend className="sr-only">{part.label}</legend>
-      <div aria-hidden className="flex items-baseline justify-between gap-4 text-sm">
-        <span className="font-medium">{part.label}</span>
-        <span className="text-muted">{chosen.look ? chosen.label : ""}</span>
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2">
+    <fieldset ref={ref} data-active={active} className="mt-5 min-w-0 scroll-mb-28 scroll-mt-[calc(42svh+84px)] md:scroll-mt-24">
+      <legend className="text-lg font-semibold tracking-tight">{part.label}</legend>
+      <div className="mt-3 grid grid-cols-2 gap-2">
         {part.options.map((option) => {
           const conflict = part.role !== undefined && wouldConflict(product, build, part.id, option.id);
-          const input = (
-            <input
-              type="radio"
-              name={part.id}
-              value={option.id}
-              aria-label={conflict ? `${option.label}. ${texts.doesNotFit}` : option.label}
-              checked={chosen.id === option.id}
-              onChange={() => choose({ [part.id]: option.id }, part.id)}
-              className="peer absolute inset-0 cursor-pointer opacity-0"
-            />
-          );
-          return option.look ? (
-            <label key={option.id} title={option.label} className="relative size-11 cursor-pointer">
-              {input}
-              <span
-                aria-hidden
-                style={{ backgroundColor: option.look.color }}
-                className="pointer-events-none absolute inset-1 rounded-full ring-1 ring-ink/25 peer-checked:ring-2 peer-checked:ring-ink peer-checked:ring-offset-3 peer-checked:ring-offset-panel peer-focus-visible:outline-2 peer-focus-visible:outline-offset-6 peer-focus-visible:outline-accent"
+          const on = chosen.id === option.id;
+          return (
+            <label key={option.id} className="relative min-w-0 cursor-pointer">
+              <input
+                type="radio"
+                name={part.id}
+                value={option.id}
+                aria-label={conflict ? `${option.label}. ${texts.doesNotFit}` : option.label}
+                checked={on}
+                onChange={() => choose({ [part.id]: option.id }, part.id)}
+                className="peer absolute inset-0 cursor-pointer opacity-0"
               />
-            </label>
-          ) : (
-            <label key={option.id} className="relative cursor-pointer">
-              {input}
               <span
                 aria-hidden
-                className="pointer-events-none flex min-h-11 flex-col justify-center rounded-lg px-4 py-1.5 text-sm ring-1 ring-ink/25 peer-checked:ring-2 peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent"
+                className="pointer-events-none flex h-full min-h-13 items-center gap-2.5 rounded-lg border border-ink/20 px-2.5 py-2 text-sm peer-checked:border-accent peer-checked:bg-accent/10 peer-checked:font-semibold peer-checked:text-accent peer-hover:not-peer-checked:bg-page peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent"
               >
-                {option.label}
-                {conflict && <span className="text-xs text-[#b3261e]">{texts.doesNotFit}</span>}
+                {option.look && <span style={{ backgroundColor: option.look.color }} className="size-5 shrink-0 rounded-full border border-black/25" />}
+                <span className="min-w-0 flex-1 hyphens-auto break-words">
+                  {option.label}
+                  {conflict && <span className="block text-xs font-normal text-[#b3261e]">{texts.doesNotFit}</span>}
+                </span>
+                {on && <Icon name="check" size={14} />}
               </span>
             </label>
           );

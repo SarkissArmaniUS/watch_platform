@@ -1,0 +1,384 @@
+[
+  {
+    "id": "rolex-submariner-14060m",
+    "brand": "Rolex",
+    "model": "Submariner 14060M",
+    "price": 9000,
+    "line": "The diving watch in its plainest form: no date, just a turning bezel and large markers.",
+    "specs": [
+      [
+        "Case",
+        "40 mm, steel"
+      ],
+      [
+        "Movement",
+        "Automatic, calibre 3130"
+      ],
+      [
+        "Water resistance",
+        "300 m"
+      ],
+      [
+        "Strap",
+        "Steel bracelet"
+      ],
+      [
+        "Condition",
+        "Pre-owned"
+      ]
+    ],
+    "photo": {
+      "src": "/images/shop/rolex-submariner-14060m.webp",
+      "author": "Clyde94",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rolex_Submariner_ref._14060M,_met%C3%A0_anni_2000.jpg"
+    }
+  },
+  {
+    "id": "tissot-prx",
+    "brand": "Tissot",
+    "model": "PRX",
+    "price": 400,
+    "line": "A 1970s shape with a bracelet that grows straight out of the case.",
+    "specs": [
+      [
+        "Case",
+        "Steel"
+      ],
+      [
+        "Water resistance",
+        "100 m"
+      ],
+      [
+        "Strap",
+        "Steel bracelet"
+      ],
+      [
+        "Condition",
+        "New"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-round.svg",
+      "src": "/images/shop/tissot-prx.jpg",
+      "author": "Clyde94",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tissot_PRX.jpg"
+    }
+  },
+  {
+    "id": "casio-f-91w",
+    "brand": "Casio",
+    "model": "F-91W",
+    "price": 25,
+    "line": "The small digital watch everyone knows: alarm, stopwatch and a light.",
+    "specs": [
+      [
+        "Case",
+        "8.5 mm thick, 21 g, resin"
+      ],
+      [
+        "Movement",
+        "Quartz, digital"
+      ],
+      [
+        "Battery",
+        "About 7 years"
+      ],
+      [
+        "Strap",
+        "Resin"
+      ],
+      [
+        "Condition",
+        "New"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-digital.svg",
+      "src": "/images/shop/casio-f-91w.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casio_F-91W-5138.jpg"
+    }
+  },
+  {
+    "id": "omega-speedmaster-moonwatch",
+    "brand": "Omega",
+    "model": "Speedmaster Moonwatch",
+    "price": 5500,
+    "line": "The hand-wound chronograph whose ancestor went to the Moon.",
+    "specs": [
+      [
+        "Case",
+        "42 mm, steel"
+      ],
+      [
+        "Movement",
+        "Hand-wound, calibre 1861"
+      ],
+      [
+        "Water resistance",
+        "50 m"
+      ],
+      [
+        "Reference",
+        "311.30.42.30.01.005"
+      ],
+      [
+        "Condition",
+        "Pre-owned"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-chrono.svg",
+      "src": "/images/shop/omega-speedmaster-moonwatch.jpg",
+      "author": "Daniel Zimmermann",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Moonwatch_(24023224706).jpg"
+    }
+  },
+  {
+    "id": "rolex-datejust-126234",
+    "brand": "Rolex",
+    "model": "Datejust 36",
+    "price": 8500,
+    "line": "A black dial, a fluted bezel and the date under a small lens.",
+    "specs": [
+      [
+        "Case",
+        "36 mm, steel, white gold bezel"
+      ],
+      [
+        "Movement",
+        "Automatic, calibre 3235"
+      ],
+      [
+        "Water resistance",
+        "100 m"
+      ],
+      [
+        "Strap",
+        "Jubilee bracelet"
+      ],
+      [
+        "Reference",
+        "126234"
+      ],
+      [
+        "Condition",
+        "Pre-owned"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-round.svg",
+      "src": "/images/shop/rolex-datejust-126234.jpg",
+      "author": "ajay_suresh",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_126234.jpg"
+    }
+  },
+  {
+    "id": "casio-g-shock-dw-5600e",
+    "brand": "Casio",
+    "model": "G-Shock DW-5600E",
+    "price": 100,
+    "line": "The square G-Shock: made to be dropped, and easy to read.",
+    "specs": [
+      [
+        "Case",
+        "43 x 49 mm, resin"
+      ],
+      [
+        "Movement",
+        "Quartz, digital"
+      ],
+      [
+        "Water resistance",
+        "200 m"
+      ],
+      [
+        "Strap",
+        "Resin"
+      ],
+      [
+        "Condition",
+        "New"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-digital.svg",
+      "src": "/images/shop/casio-g-shock-dw-5600e.jpg",
+      "author": "Simon Le Bon, edited by Pittigrilli",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Casio_G-Shock_DW-5600E_wristwatch.jpg"
+    }
+  },
+  {
+    "id": "tissot-pr-516-gl",
+    "brand": "Tissot",
+    "model": "PR 516 GL, 1972",
+    "price": 350,
+    "line": "A sporty automatic from 1972 with the look of its time.",
+    "specs": [
+      [
+        "Movement",
+        "Automatic"
+      ],
+      [
+        "Year",
+        "1972"
+      ],
+      [
+        "Condition",
+        "Vintage"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-round.svg",
+      "src": "/images/shop/tissot-pr-516-gl.jpg",
+      "author": "Norbert Pietsch",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tissot_Armbanduhr_Automatic_PR_516_GL_(1972).jpg"
+    }
+  },
+  {
+    "id": "seiko-skx007",
+    "brand": "Seiko",
+    "model": "SKX007",
+    "price": 300,
+    "line": "A modern classic among diving watches, and a favourite for new dials and hands.",
+    "specs": [
+      [
+        "Case",
+        "42.5 mm, steel"
+      ],
+      [
+        "Movement",
+        "Automatic, calibre 7S26"
+      ],
+      [
+        "Water resistance",
+        "200 m"
+      ],
+      [
+        "Condition",
+        "Pre-owned"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-round.svg",
+      "src": "/images/shop/seiko-skx007.jpg",
+      "author": "Ashley Pomeroy",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seiko_SKX007.jpg"
+    }
+  },
+  {
+    "id": "rolex-daytona-126500ln",
+    "brand": "Rolex",
+    "model": "Cosmograph Daytona",
+    "price": 15000,
+    "line": "A white dial with black rings, known to collectors as the Panda.",
+    "specs": [
+      [
+        "Case",
+        "40 mm, steel, ceramic bezel"
+      ],
+      [
+        "Movement",
+        "Automatic chronograph, calibre 4131"
+      ],
+      [
+        "Water resistance",
+        "100 m"
+      ],
+      [
+        "Reference",
+        "126500LN"
+      ],
+      [
+        "Condition",
+        "Pre-owned"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-chrono.svg",
+      "src": "/images/shop/rolex-daytona-126500ln.jpg",
+      "author": "Shuntfield",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rolex_Cosmograph_Daytona_Panda.jpg"
+    }
+  },
+  {
+    "id": "casio-g-shock-ga-100",
+    "brand": "Casio",
+    "model": "G-Shock GA-100",
+    "price": 120,
+    "line": "Hands and a digital display together in a large shockproof case.",
+    "specs": [
+      [
+        "Case",
+        "51 x 55 mm, resin"
+      ],
+      [
+        "Movement",
+        "Quartz"
+      ],
+      [
+        "Water resistance",
+        "200 m"
+      ],
+      [
+        "Strap",
+        "Resin"
+      ],
+      [
+        "Condition",
+        "New"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-round.svg",
+      "src": "/images/shop/casio-g-shock-ga-100.jpg",
+      "author": "Pittigrilli",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Casio_G-Shock_GA-100,_digital_and_analog_watch_(from_2010,_photographed_in_2023).jpg"
+    }
+  },
+  {
+    "id": "tissot-visodate",
+    "brand": "Tissot",
+    "model": "Visodate, 1960s",
+    "price": 300,
+    "line": "A quiet dress watch from the 1960s with the date on its dial.",
+    "specs": [
+      [
+        "Year",
+        "1960s"
+      ],
+      [
+        "Condition",
+        "Vintage"
+      ]
+    ],
+    "photo": {
+      "placeholder": "/images/shop/placeholder-round.svg",
+      "src": "/images/shop/tissot-visodate.jpg",
+      "author": "Clyde94",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tissot_Visodate,_anni_%2760.jpg"
+    }
+  }
+]

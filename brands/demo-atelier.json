@@ -1,19 +1,21 @@
 {
-  "name": "Demo Atelier",
-  "title": "Watch configurator",
+  "name": "NAME",
+  "title": "The custom watch atelier",
   "language": "en",
   "colors": {
-    "page": "#d5dad9",
-    "panel": "#f4f6f5",
-    "ink": "#15211f",
-    "muted": "#53625f",
-    "accent": "#0f5c4d"
+    "page": "#f4f4f2",
+    "panel": "#ffffff",
+    "ink": "#161616",
+    "muted": "#52554e",
+    "accent": "#1f5a41"
   },
   "intro": "Choose each part and see at once whether the watch can be made. Click a part on the model to find it in the list.",
   "styles": [
     {
       "id": "car",
       "label": "Car",
+      "image": "/images/car.webp",
+      "start": "silver-tourer",
       "items": [
         {
           "id": "red-coupe",
@@ -56,6 +58,8 @@
     {
       "id": "interior",
       "label": "Interior",
+      "image": "/images/interior.webp",
+      "start": "walnut",
       "items": [
         {
           "id": "oak-linen",
@@ -89,6 +93,8 @@
     {
       "id": "cafe",
       "label": "Café",
+      "image": "/images/cafe.webp",
+      "start": "espresso",
       "items": [
         {
           "id": "espresso",
@@ -122,6 +128,8 @@
     {
       "id": "yacht",
       "label": "Yacht",
+      "image": "/images/yacht.webp",
+      "start": "teak",
       "items": [
         {
           "id": "teak",
@@ -146,6 +154,8 @@
     {
       "id": "aviation",
       "label": "Aviation",
+      "image": "/images/aviation.webp",
+      "start": "graphite-cabin",
       "items": [
         {
           "id": "cream-cabin",
@@ -172,6 +182,14 @@
     {
       "id": "classic",
       "name": "Classic",
+      "card": {
+        "image": "/images/classic.webp",
+        "line": "An exercise in restraint.",
+        "start": {
+          "dial-color": "green",
+          "strap-color": "black"
+        }
+      },
       "catalogVersion": "classic-1",
       "orderPrefix": "DC",
       "model": {
@@ -190,6 +208,7 @@
         {
           "id": "case-color",
           "label": "Case finish",
+          "group": "case",
           "keywords": [
             "case",
             "case finish"
@@ -256,6 +275,7 @@
         {
           "id": "bezel",
           "label": "Bezel",
+          "group": "case",
           "keywords": [
             "bezel"
           ],
@@ -321,6 +341,7 @@
         {
           "id": "dial-color",
           "label": "Dial colour",
+          "group": "dial",
           "keywords": [
             "dial"
           ],
@@ -431,6 +452,7 @@
         {
           "id": "markers",
           "label": "Markers",
+          "group": "markers",
           "keywords": [
             "markers",
             "indexes",
@@ -472,6 +494,7 @@
         {
           "id": "hand-shape",
           "label": "Hand shape",
+          "group": "hands",
           "keywords": [
             "hands"
           ],
@@ -507,6 +530,7 @@
         {
           "id": "hand-color",
           "label": "Hands and markers colour",
+          "group": "hands",
           "keywords": [
             "hands",
             "markers"
@@ -573,6 +597,7 @@
         {
           "id": "strap-color",
           "label": "Strap colour",
+          "group": "strap",
           "keywords": [
             "strap",
             "band"
@@ -704,6 +729,7 @@
         {
           "id": "case",
           "label": "Case size",
+          "group": "case",
           "role": "case",
           "keywords": [
             "case"
@@ -749,6 +775,7 @@
         {
           "id": "movement",
           "label": "Movement",
+          "group": "movement",
           "role": "movement",
           "keywords": [
             "movement"
@@ -788,6 +815,7 @@
         {
           "id": "dial",
           "label": "Dial",
+          "group": "dial",
           "role": "dial",
           "keywords": [
             "dial"
@@ -847,6 +875,7 @@
         {
           "id": "hand-length",
           "label": "Hand length",
+          "group": "hands",
           "role": "hands",
           "keywords": [
             "hands"
@@ -880,6 +909,7 @@
         {
           "id": "strap",
           "label": "Strap type",
+          "group": "strap",
           "role": "strap",
           "keywords": [
             "strap",
@@ -940,6 +970,10 @@
     {
       "id": "chronograph",
       "name": "Chronograph",
+      "card": {
+        "image": "/images/chronograph.webp",
+        "line": "Built to measure more than hours."
+      },
       "catalogVersion": "demo-2",
       "orderPrefix": "DA",
       "model": {
@@ -953,6 +987,7 @@
         {
           "id": "bezel",
           "label": "Bezel",
+          "group": "case",
           "materials": [
             "Case",
             "Front Button"
@@ -1022,6 +1057,7 @@
         {
           "id": "markers",
           "label": "Markers",
+          "group": "markers",
           "materials": [
             "Markers"
           ],
@@ -1104,6 +1140,7 @@
         {
           "id": "hand-shape",
           "label": "Hand shape",
+          "group": "hands",
           "default": "sport",
           "options": [
             {
@@ -1138,6 +1175,7 @@
         {
           "id": "hand-color",
           "label": "Hand colour",
+          "group": "hands",
           "materials": [
             "Hand Color"
           ],
@@ -1204,6 +1242,7 @@
         {
           "id": "strap-color",
           "label": "Strap colour",
+          "group": "strap",
           "materials": [
             "Band Plastic",
             "Strap Ends",
@@ -1294,6 +1333,7 @@
         {
           "id": "lining",
           "label": "Strap lining",
+          "group": "strap",
           "materials": [
             "Band Carbon Fiber"
           ],
@@ -1368,6 +1408,7 @@
         {
           "id": "crown",
           "label": "Crown and pushers",
+          "group": "case",
           "materials": [
             "Crown"
           ],
@@ -1438,6 +1479,7 @@
         {
           "id": "screws",
           "label": "Screws",
+          "group": "case",
           "materials": [
             "Screws"
           ],
@@ -1506,6 +1548,7 @@
         {
           "id": "clasp",
           "label": "Clasp",
+          "group": "strap",
           "materials": [
             "Buckle"
           ],
@@ -1575,6 +1618,7 @@
         {
           "id": "case",
           "label": "Case",
+          "group": "case",
           "role": "case",
           "keywords": [
             "case"
@@ -1623,6 +1667,7 @@
         {
           "id": "movement",
           "label": "Movement",
+          "group": "movement",
           "role": "movement",
           "keywords": [
             "movement"
@@ -1663,6 +1708,7 @@
         {
           "id": "dial",
           "label": "Dial",
+          "group": "dial",
           "role": "dial",
           "keywords": [
             "dial"
@@ -1725,6 +1771,7 @@
         {
           "id": "hand-length",
           "label": "Hand length",
+          "group": "hands",
           "role": "hands",
           "keywords": [
             "hands"
@@ -1759,6 +1806,7 @@
         {
           "id": "strap",
           "label": "Strap type",
+          "group": "strap",
           "role": "strap",
           "keywords": [
             "strap",

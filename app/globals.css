@@ -6,15 +6,40 @@
   --color-ink: var(--brand-ink);
   --color-muted: var(--brand-muted);
   --color-accent: var(--brand-accent);
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", Arial, sans-serif;
+}
+
+@utility site-wrap {
+  @apply mx-auto w-full max-w-[1440px] px-5 sm:px-9 lg:px-16;
+}
+
+@utility eyebrow {
+  @apply text-sm font-semibold uppercase tracking-[.18em];
+}
+
+/* The light behind the 3D watch. */
+@utility studio-light {
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--color-panel), var(--color-page) 40%) 5%,
+    color-mix(in srgb, var(--color-page), var(--color-ink) 5%) 70%
+  );
 }
 
 body {
-  background: var(--color-page);
+  background: var(--color-panel);
   color: var(--color-ink);
 }
 
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useEffect, useState } from "react";
 import { brand, texts } from "@/brands";
 import type { Product } from "@/lib/brand";
 import { selectedOption, type Build } from "@/lib/build";
 import { paletteOf, suggest } from "@/lib/style";
 import { useWatch } from "@/lib/store";
+import { Icon } from "./ui";
 
 const MAX_FILE = 20 * 1024 * 1024;
 
@@ -58,47 +59,66 @@ function Sketch({ product, build }: { product: Product; build: Build }) {
 }
 
 const chip =
-  "min-h-10 cursor-pointer rounded-full px-4 text-sm ring-1 ring-ink/25 aria-pressed:bg-ink aria-pressed:text-panel aria-pressed:ring-ink";
+  "min-h-11 cursor-pointer rounded-full px-4 text-sm ring-1 ring-ink/25 aria-pressed:bg-ink aria-pressed:text-panel aria-pressed:ring-ink";
 
-export function StyleBox({ product }: { product: Product }) {
-  const { build, choose } = useWatch();
-  const [tab, setTab] = useState(brand.styles[0]?.id ?? "own");
-  const [picked, setPicked] = useState<string | null>(null);
+/** `start` is the style the home page opened. */
+export function StyleBox({ product, start }: { product: Product; start: string | null }) {
+  const { build, choose, photo, setPhoto } = useWatch();
+  const first = brand.styles.find((s) => s.id === start);
+  const [open, setOpen] = useState(first !== undefined);
+  const [tab, setTab] = useState(first?.id ?? brand.styles[0]?.id ?? "own");
+  const [picked, setPicked] = useState<string | null>(first?.start ?? null);
+  const [preview, setPreview] = useState<string | null>(null);
   const [own, setOwn] = useState<[string, string]>(["#1f4a3a", "#bfa57f"]);
-  const [palette, setPalette] = useState<string[]>([]);
+  const [palette, setPalette] = useState<string[]>(first?.items.find((item) => item.id === first.start)?.palette ?? []);
   const [error, setError] = useState<string | null>(null);
   const group = brand.styles.find((s) => s.id === tab);
   const results = suggest(product, build, palette);
 
-  function open(id: string) {
+  useEffect(() => () => void (preview && URL.revokeObjectURL(preview)), [preview]);
+
+  // A photo chosen on the home page.
+  useEffect(() => {
+    if (!photo) return;
+    setPhoto(null);
+    setOpen(true);
+    show("photo");
+    void readPhoto(photo);
+  });
+
+  function show(id: string) {
     setTab(id);
     setPicked(null);
     setError(null);
+    setPreview(null);
     setPalette(id === "own" ? own : []);
   }
 
-  async function readPhoto(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  async function readPhoto(file: File) {
     setError(null);
+    setPreview(null);
     setPalette([]);
     if (file.size > MAX_FILE) return setError(texts.stylePhotoBig);
     try {
       const colors = await photoPalette(file);
       if (!colors.length) throw new Error("Empty picture");
       setPalette(colors);
+      setPreview(URL.createObjectURL(file));
     } catch {
       setError(texts.stylePhotoError);
     }
   }
 
   return (
-    <section className="mt-7 border-y border-ink/15 py-6">
-      <h2 className="font-semibold">{texts.styleTitle}</h2>
-      <p className="mt-1 text-sm leading-relaxed text-muted">{texts.styleHint}</p>
+    <details open={open} onToggle={(e) => setOpen(e.currentTarget.open)} className="group mt-5 rounded-lg border border-ink/15 px-4 [&[open]]:pb-4">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        {texts.styleTitle}
+        <Icon name="chevron" className="group-open:rotate-180" />
+      </summary>
+      <p className=" text-sm leading-relaxed text-muted">{texts.styleHint}</p>
       <div role="group" aria-label={texts.styleTitle} className="mt-3 flex flex-wrap gap-2">
         {[...brand.styles, { id: "own", label: texts.styleOwn }, { id: "photo", label: texts.stylePhoto }].map((s) => (
-          <button key={s.id} type="button" aria-pressed={tab === s.id} onClick={() => open(s.id)} className={chip}>
+          <button key={s.id} type="button" aria-pressed={tab === s.id} onClick={() => show(s.id)} className={chip}>
             {s.label}
           </button>
         ))}
@@ -150,13 +170,14 @@ export function StyleBox({ product }: { product: Product }) {
               <input
                 type="file"
                 accept="image/*"
-                onChange={readPhoto}
+                onChange={(e) => e.target.files?.[0] && void readPhoto(e.target.files[0])}
                 className="mt-2 block w-full cursor-pointer text-sm font-normal text-muted file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-5 file:text-panel"
               />
             </label>
             <p className="mt-2 text-sm leading-relaxed text-muted">{texts.stylePhotoHint}</p>
             {palette.length > 0 && (
               <p className="mt-3 flex items-center gap-3 text-sm">
+                {preview && <img src={preview} alt={texts.stylePhotoYours} className="size-12 rounded object-cover" />}
                 {texts.styleColors} <Dots colors={palette} />
               </p>
             )}
@@ -180,7 +201,7 @@ export function StyleBox({ product }: { product: Product }) {
                 aria-pressed={shown}
                 aria-label={`${texts.styleUse}: ${texts.styleNames[result.id]}`}
                 onClick={() => choose(result.build)}
-                className="cursor-pointer rounded-xl bg-page/60 px-1 py-3 text-xs aria-pressed:ring-2 aria-pressed:ring-ink"
+                className="cursor-pointer rounded-lg bg-page px-1 py-3 text-xs aria-pressed:ring-2 aria-pressed:ring-ink"
               >
                 <Sketch product={product} build={result.build} />
                 <span className="mt-2 block">{texts.styleNames[result.id]}</span>
@@ -189,6 +210,6 @@ export function StyleBox({ product }: { product: Product }) {
           })}
         </div>
       )}
-    </section>
+    </details>
   );
 }

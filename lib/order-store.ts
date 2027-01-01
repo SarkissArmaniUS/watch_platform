@@ -1,6 +1,6 @@
-import { create } from "zustand";
 import { brandKey, findProduct } from "@/brands";
 import { orderSchema, type Order } from "./orders";
+import { savedList } from "./saved-list";
 
 const KEY = `watch-platform:orders:${brandKey}`;
 
@@ -20,43 +20,5 @@ export function readOrders(raw: string | null): Order[] {
   });
 }
 
-type State = {
-  orders: Order[] | null;
-  load: () => void;
-  /** Reads the latest saved orders, applies the change and saves. False when saving is not allowed. */
-  save: (change: (orders: Order[]) => Order[]) => boolean;
-};
-
-const stored = () => {
-  try {
-    return readOrders(window.localStorage.getItem(KEY));
-  } catch {
-    return [];
-  }
-};
-
-export const useOrders = create<State>()((set) => ({
-  orders: null,
-  load: () => set({ orders: stored() }),
-  save: (change) => {
-    const orders = change(stored());
-    try {
-      window.localStorage.setItem(KEY, JSON.stringify(orders));
-    } catch {
-      return false;
-    }
-    set({ orders });
-    return true;
-  },
-}));
-
-/** Keeps the customer page and the watchmaker room in step when both are open. */
-export function watchOrders(): () => void {
-  const { load } = useOrders.getState();
-  load();
-  const listen = (event: StorageEvent) => {
-    if (event.key === KEY || event.key === null) load();
-  };
-  window.addEventListener("storage", listen);
-  return () => window.removeEventListener("storage", listen);
-}
+/** Orders of watches from the design studio, and how to keep two open pages in step. */
+export const { useList: useOrders, watch: watchOrders } = savedList(KEY, readOrders);
