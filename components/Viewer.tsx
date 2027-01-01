@@ -9,6 +9,9 @@ import type { Build } from "@/lib/build";
 import { Chronograph } from "@/lib/chronograph";
 import { buildClassicWatch, disposeWatch } from "@/lib/classic-watch";
 
+/** Draws the watch at this size and hands over the picture, which is see-through around the watch. */
+export type Capture = (size: { width: number; height: number }, use: (picture: HTMLCanvasElement) => void) => void;
+
 type ViewName = keyof typeof texts.views;
 export type Point = [number, number, number];
 export type Pin = { label: string; at: Point };
@@ -18,6 +21,10 @@ export type ViewerProps = {
   /** Called with the part under the pointer, or null next to every part. */
   onPick?: (partId: string | null, at: Point | null) => void;
   pins?: Pin[];
+  /** Turns the watch around the middle of its dial, in degrees. */
+  tilt?: number;
+  /** For the photo studio: called with a way to take a picture, and with null when the watch goes away. */
+  onCapture?: (capture: Capture | null) => void;
   fallback: ReactNode;
   loading: ReactNode;
 };
@@ -108,6 +115,39 @@ function Camera({ view, target: whole, apart }: { view: { name: ViewName; n: num
   return <CameraControls ref={controls} makeDefault minDistance={5} maxDistance={70} truckSpeed={0} />;
 }
 
+function Camcorder({ onCapture }: { onCapture: (capture: Capture | null) => void }) {
+  const get = useThree((s) => s.get);
+  useEffect(() => {
+    onCapture((picture, use) => {
+      const { gl, scene, camera, size, viewport } = get();
+      try {
+        gl.setPixelRatio(1);
+        gl.setSize(picture.width, picture.height, false);
+        gl.render(scene, camera);
+        // The browser clears this picture soon, so it has to be used right away.
+        use(gl.domElement);
+      } finally {
+        gl.setPixelRatio(viewport.dpr);
+        gl.setSize(size.width, size.height, false);
+        gl.render(scene, camera);
+      }
+    });
+    return () => onCapture(null);
+  }, [get, onCapture]);
+  return null;
+}
+
+/** Turns its content around a point in front of the dial. */
+function Tilt({ degrees, around: [x, y, z], children }: { degrees: number; around: readonly [number, number, number]; children: ReactNode }) {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => invalidate(), [degrees, invalidate]);
+  return (
+    <group position={[x, y, z]} rotation-z={(-degrees * Math.PI) / 180}>
+      <group position={[-x, -y, -z]}>{children}</group>
+    </group>
+  );
+}
+
 function Studio() {
   return (
     <Environment resolution={256} frames={1}>
@@ -141,12 +181,12 @@ function hasWebgl(): boolean {
   }
 }
 
-export default function Viewer({ product, build, onPick, pins = [], fallback, loading }: ViewerProps) {
+export default function Viewer({ product, build, onPick, pins = [], tilt = 0, onCapture, fallback, loading }: ViewerProps) {
   const [supported] = useState(hasWebgl);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<{ name: ViewName; n: number }>({ name: "angle", n: 0 });
   const [apart, setApart] = useState(false);
-  const canTakeApart = product.model.kind === "glb";
+  const canTakeApart = product.model.kind === "glb" && !onCapture;
   const isApart = canTakeApart && apart;
   const onReady = useMemo(() => () => setReady(true), []);
   if (!supported) return fallback;
@@ -165,20 +205,23 @@ export default function Viewer({ product, build, onPick, pins = [], fallback, lo
         <Camera view={view} target={TARGETS[product.model.kind]} apart={isApart} />
         <Suspense fallback={null}>
           <Studio />
-          {product.model.kind === "glb" ? (
-            <GlbWatch
-              product={product}
-              url={product.model.url}
-              dialName={product.model.dialName}
-              build={build}
-              apart={isApart}
-              // A place on a part that has moved says nothing about the finished watch.
-              onPick={(partId, at) => onPick?.(partId, isApart ? null : at)}
-              onReady={onReady}
-            />
-          ) : (
-            <ClassicWatch product={product} build={build} onPick={onPick} onReady={onReady} />
-          )}
+          <Tilt degrees={tilt} around={TARGETS[product.model.kind]}>
+            {product.model.kind === "glb" ? (
+              <GlbWatch
+                product={product}
+                url={product.model.url}
+                dialName={product.model.dialName}
+                build={build}
+                apart={isApart}
+                // A place on a part that has moved says nothing about the finished watch.
+                onPick={(partId, at) => onPick?.(partId, isApart ? null : at)}
+                onReady={onReady}
+              />
+            ) : (
+              <ClassicWatch product={product} build={build} onPick={onPick} onReady={onReady} />
+            )}
+          </Tilt>
+          {onCapture && ready && <Camcorder onCapture={onCapture} />}
           {!isApart && pins.map((pin) => (
             <Html key={pin.label} position={pin.at} center zIndexRange={[5, 0]} className="pointer-events-none">
               <span className="grid size-6 place-items-center rounded-full bg-accent text-xs font-semibold text-panel ring-2 ring-panel">

@@ -192,6 +192,16 @@ The look comes from the Figma Make file "Custom Watch Platform": white and stone
 - Prices are made up, nothing is sold and nothing is sent. The photos have free licences and are credited.
 - Hide the shop before a presentation to a watch company: `NEXT_PUBLIC_SHOP=off`.
 
+## The photo studio
+
+`/photo` shows the watch the customer built. They turn and tilt it, choose a place and take a photo.
+
+- **Photo from 3D:** made in the browser at 1120 x 1400 pixels, free and without limits.
+- **Realistic AI photo:** our server sends two small copies of that photo and the names of the parts to Cloudflare Workers AI (FLUX.2 klein 4B). One photo costs about 110 to 130 of the 10,000 free units a day, so about 80 photos a day are free. On the free plan Cloudflare refuses further photos instead of charging.
+- The key stays on the server. A visitor can choose only from our places and parts, so the key cannot be used for other pictures. One visitor gets about six AI photos an hour.
+- The AI draws a new picture, so small details can differ from the watch. The page says so. Use the photo from 3D when every detail matters.
+- Gemini was checked in January 2027: its API has no free plan for pictures.
+
 ## Matching a style
 
 The customer picks a category (car, interior, café, yacht, aviation), their own colours, or uploads a photo. The site suggests three Classic versions: in tone, with an accent, and quiet.
