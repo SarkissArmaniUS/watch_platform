@@ -69,7 +69,8 @@ Click Start again and type `navy strap, engraving on the case back`, then click 
 - [ ] **S1.** Menu, then Watches: all pictures load, and the brand buttons filter the list.
 - [ ] **S2.** Send an order. In the watchmaker room, tab Shop, confirm it. The customer page shows the order as confirmed.
 - [ ] **S3.** Customise it: pick an idea and send. The watchmaker sends an offer with a price, and the customer accepts it.
-- [ ] **S4.** Every watch page with a photo credits its author.
+- [ ] **S4.** See it from every side: the small pictures and the 3D button change the view, and Customise in 3D opens the design studio.
+- [ ] **S5.** Every watch page with a photo credits its author.
 
 ## E. Phone and errors
 

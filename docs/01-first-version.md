@@ -185,6 +185,7 @@ The look comes from the Figma Make file "Custom Watch Platform": white and stone
 
 `/watches` shows real watches of well-known brands next to our own Classic. Every watch can be ordered as it is or customised.
 
+- **Main example:** our own Chronograph, a watch in the style of a G-Shock, stands at the top with pictures from six sides and the 3D model. Its pictures `chronograph-*.webp` were made from the model. The other watches are marked as examples and are not for sale.
 - **Order:** the customer leaves a name and email, and the watchmaker confirms or declines.
 - **Customise:** the customer picks ideas (strap, engraving, dial, hands, bezel) or describes their own. The watchmaker answers with a price, and the customer accepts or refuses. Our own Classic is changed at once, in 3D.
 - The customer can ask for work on a watch they already have. Changing a branded watch for its owner and selling a changed branded watch are different things in law: see the note under the form, and ask a lawyer before doing this for real.

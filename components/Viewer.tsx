@@ -87,6 +87,7 @@ function GlbWatch({ product, url, dialName, build, apart, onPick, onReady }: Wat
 
 function Camera({ view, target: whole, apart }: { view: { name: ViewName; n: number }; target: readonly [number, number, number]; apart: boolean }) {
   const controls = useRef<CameraControls>(null);
+  const invalidate = useThree((s) => s.invalidate);
   const aspect = useThree((s) => s.size.width / s.size.height);
   // On a low stage the view buttons take a larger share, so the watch steps back.
   const low = useThree((s) => s.size.height < 480);
@@ -100,7 +101,9 @@ function Camera({ view, target: whole, apart }: { view: { name: ViewName; n: num
     const [x, y, z] = from.map((v, i) => target[i]! + (v / length) * d) as [number, number, number];
     const still = view.n === 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     void controls.current?.setLookAt(x, y, z, ...target, !still);
-  }, [view, whole, apart, aspect, low]);
+    // Without the movement nothing else asks for a new picture.
+    invalidate();
+  }, [view, whole, apart, aspect, low, invalidate]);
 
   return <CameraControls ref={controls} makeDefault minDistance={5} maxDistance={70} truckSpeed={0} />;
 }

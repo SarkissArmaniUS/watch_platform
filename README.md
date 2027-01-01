@@ -51,4 +51,4 @@ Orders are stored only in the browser where they were created.
 
 ## The shop
 
-The prices are made up and nothing is sold. Photos are under free licences and credited on the page of the watch. Most watches show a drawing until their photo is added: `public/images/shop/ATTRIBUTION.md` has the links and the steps. We are not connected with the brands shown, so hide the shop before a presentation to a watch company: set `NEXT_PUBLIC_SHOP=off`.
+The main example is our own Chronograph (`product` in `brands/shop.json`), and `NEXT_PUBLIC_PRODUCTS=classic` hides it here too. The prices are made up and nothing is sold. Photos are under free licences and credited on the page of the watch. Most watches show a drawing until their photo is added: `public/images/shop/ATTRIBUTION.md` has the links and the steps. We are not connected with the brands shown, so hide the shop before a presentation to a watch company: set `NEXT_PUBLIC_SHOP=off`.
