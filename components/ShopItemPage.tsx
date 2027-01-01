@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { texts } from "@/brands";
-import { money, pictureOf, type ShopItem } from "@/lib/shop";
+import { money, type ShopItem } from "@/lib/shop";
 import { ShopForm } from "./ShopForm";
+import { ShopGallery } from "./ShopGallery";
 import { Icon } from "./ui";
 
 const t = texts.shop;
@@ -17,13 +18,13 @@ export function ShopItemPage({ item }: { item: ShopItem }) {
         </Link>
         <div className="mt-3 grid gap-8 md:grid-cols-2 lg:gap-14">
           <figure className="self-start md:sticky md:top-24">
-            <img src={pictureOf(item)} alt={`${item.brand} ${item.model}`} className="aspect-[4/5] max-h-[72svh] w-full rounded-xl bg-page object-cover" />
+            <ShopGallery item={item} />
             <figcaption className="mt-2 text-xs text-muted">
               {photo.placeholder ? (
                 t.photoSoon
               ) : (
                 <>
-                  {t.photo}:{" "}
+                  {item.product ? t.model3d : t.photo}:{" "}
                   <a href={photo.source} {...outside}>
                     {photo.author}
                   </a>
@@ -35,13 +36,15 @@ export function ShopItemPage({ item }: { item: ShopItem }) {
                   ) : (
                     photo.license
                   )}
-                  , {t.changed}
+                  , {item.product ? t.modified : t.changed}
                 </>
               )}
             </figcaption>
           </figure>
           <div className="min-w-0">
-            <p className="eyebrow text-accent">{item.brand}</p>
+            <p className="eyebrow text-accent">
+              {item.brand} / {item.product ? t.mainExample : t.example}
+            </p>
             <h1 className="mt-2 text-4xl font-semibold leading-[1.05] tracking-[-.06em] sm:text-5xl">{item.model}</h1>
             <p className="mt-3 leading-relaxed text-muted">{item.line}</p>
             <p className="mt-5 text-2xl font-semibold tracking-tight">

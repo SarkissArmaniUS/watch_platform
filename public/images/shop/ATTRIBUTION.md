@@ -16,6 +16,8 @@ All photos come from Wikimedia Commons. They are cropped and resized. The brands
 | `casio-g-shock-ga-100.jpg` | Pittigrilli | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Casio_G-Shock_GA-100,_digital_and_analog_watch_%28from_2010,_photographed_in_2023%29.jpg) | no |
 | `tissot-visodate.jpg` | Clyde94 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Tissot_Visodate,_anni_%2760.jpg) | no |
 
+`chronograph-*.webp` are pictures of our 3D model, credited in `public/models/ATTRIBUTION.md`.
+
 ## Adding a photo
 
 Until a photo is added, the shop shows one of our own drawings, `placeholder-*.svg`.

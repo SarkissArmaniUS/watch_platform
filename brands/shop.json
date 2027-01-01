@@ -1,5 +1,60 @@
 [
   {
+    "id": "chronograph",
+    "product": "chronograph",
+    "brand": "NAME",
+    "model": "Chronograph",
+    "price": 450,
+    "line": "A big sports watch in the style of a G-Shock. Turn it in 3D, take it apart and change any part.",
+    "specs": [
+      [
+        "Case",
+        "40 or 38 mm"
+      ],
+      [
+        "Movement",
+        "Automatic with date, or slim hand-wound"
+      ],
+      [
+        "Strap",
+        "Rubber, leather or steel bracelet"
+      ],
+      [
+        "Water resistance",
+        "100 m, or 50 m in 38 mm"
+      ]
+    ],
+    "gallery": [
+      {
+        "src": "/images/shop/chronograph-front.webp",
+        "label": "Front"
+      },
+      {
+        "src": "/images/shop/chronograph-side.webp",
+        "label": "Side"
+      },
+      {
+        "src": "/images/shop/chronograph-back.webp",
+        "label": "Back"
+      },
+      {
+        "src": "/images/shop/chronograph-dial.webp",
+        "label": "Dial"
+      },
+      {
+        "src": "/images/shop/chronograph-parts.webp",
+        "label": "Parts"
+      }
+    ],
+    "photo": {
+      "src": "/images/shop/chronograph-angle.webp",
+      "author": "Darmstadt Graphics Group and Eric Chadwick, based on work by graphiccompressor",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ChronographWatch"
+    }
+  },
+  {
     "id": "rolex-submariner-14060m",
     "brand": "Rolex",
     "model": "Submariner 14060M",

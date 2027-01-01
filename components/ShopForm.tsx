@@ -8,7 +8,7 @@ import { MAX_TEXT, OrderError } from "@/lib/orders";
 import type { ShopItem } from "@/lib/shop";
 import { createShopOrder, ideaIds, type Idea, type ShopOrder } from "@/lib/shop-orders";
 import { useShopOrders } from "@/lib/shop-store";
-import { Button, fieldClass, Icon } from "./ui";
+import { Button, fieldClass, Icon, linkClass } from "./ui";
 
 const t = texts.shop;
 
@@ -61,8 +61,16 @@ export function ShopForm({ item }: { item: ShopItem }) {
           </button>
         ))}
       </div>
+      {custom && item.product && (
+        <div className="mt-4 rounded-xl bg-accent/10 p-5">
+          <p className="text-sm leading-relaxed">{t.customStudio}</p>
+          <Link href={`/design?watch=${item.product}`} className={`${linkClass.main} mt-4`}>
+            {t.ownAction} <Icon name="arrow" />
+          </Link>
+        </div>
+      )}
       <form onSubmit={submit} onInput={() => setError(null)} className="mt-4 rounded-xl border border-ink/15 p-5">
-        <p className="text-sm leading-relaxed text-muted">{custom ? t.customLine : t.orderLine}</p>
+        <p className="text-sm leading-relaxed text-muted">{!custom ? t.orderLine : item.product ? t.orAsk : t.customLine}</p>
         {custom && (
           <>
             <div role="group" aria-label={t.ideasLabel} className="mt-4 flex flex-wrap gap-2">
@@ -109,9 +117,9 @@ export function ShopForm({ item }: { item: ShopItem }) {
           {custom ? t.sendCustom : t.sendOrder} <Icon name="arrow" />
         </Button>
         <p className="mt-3 text-xs leading-relaxed text-muted">{texts.sendHint}</p>
-        {custom && <p className="mt-2 text-xs leading-relaxed text-muted">{t.customNote}</p>}
+        {custom && !item.product && <p className="mt-2 text-xs leading-relaxed text-muted">{t.customNote}</p>}
       </form>
-      {custom && (
+      {custom && !item.product && (
         <Link href="/design" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
           {t.studio} <Icon name="arrow" size={15} />
         </Link>

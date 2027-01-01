@@ -1,12 +1,19 @@
 import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
-import { money, shop } from "@/lib/shop";
+import { examples, mainExample, money, shop } from "@/lib/shop";
 import { answerOffer, confirmOrder, createShopOrder, declineOrder, offerChange, readShopOrders, total, type ShopWish } from "@/lib/shop-orders";
 
 const item = shop[0]!;
 const ada = { name: " Ada ", email: "ada@example.com" };
 const buy: ShopWish = { kind: "order", owned: false, ideas: [], text: "" };
 const change: ShopWish = { kind: "custom", owned: false, ideas: ["strap"], text: "Brown leather" };
+
+it("shows our own watch from every side", () => {
+  expect(mainExample).toMatchObject({ product: "chronograph", brand: "NAME" });
+  expect(mainExample!.gallery.length).toBeGreaterThan(3);
+  expect(examples.every((item) => !item.product)).toBe(true);
+  for (const { src } of mainExample!.gallery) expect(existsSync(`public${src}`), src).toBe(true);
+});
 
 it("has a picture with a free licence for every watch", () => {
   for (const { id, photo } of shop) {
