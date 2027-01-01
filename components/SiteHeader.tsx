@@ -13,6 +13,7 @@ const links: [string, string][] = [
   [texts.homePage.collections, "/#collections"],
   [texts.homePage.inspiration, "/#styles"],
   [texts.myDesign, "/design"],
+  [texts.photo.menu, "/photo"],
   [texts.masterRoom, "/master"],
 ];
 
@@ -68,7 +69,7 @@ export function SiteHeader() {
           </Link>
         </div>
         <nav id="site-menu" aria-label={texts.mainMenu} hidden={!open} className="absolute inset-x-0 top-full border-y border-ink/10 bg-panel shadow-lg">
-          <div className="site-wrap grid py-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="site-wrap grid py-3 sm:grid-cols-3 lg:grid-cols-4">
             {links.map(([title, href], i) => (
               <Link
                 key={href}

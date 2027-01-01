@@ -72,6 +72,12 @@ Click Start again and type `navy strap, engraving on the case back`, then click 
 - [ ] **S4.** See it from every side: the small pictures and the 3D button change the view, and Customise in 3D opens the design studio.
 - [ ] **S5.** Every watch page with a photo credits its author.
 
+## P. Photo studio
+
+- [ ] **P1.** In the design studio, Take a photo opens the photo studio with the same watch.
+- [ ] **P2.** Turn the watch, move Tilt, choose a place and take a photo. The photo shows the same as the stage, and Download saves it.
+- [ ] **P3.** With the Cloudflare keys: Make it realistic gives a new photo within a minute.
+
 ## E. Phone and errors
 
 - [ ] **E1.** In Chrome: F12, then the phone icon. The watch is at the top, the list scrolls and nothing is cut off. Customize your watch folds the list away.

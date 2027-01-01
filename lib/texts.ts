@@ -1,5 +1,6 @@
 import type { Group } from "./brand";
 import type { OrderStatus, OrderEvent } from "./orders";
+import type { SceneId } from "./photo";
 import type { Idea, ShopStatus } from "./shop-orders";
 import type { Result, RuleId } from "./rules";
 
@@ -122,6 +123,34 @@ const en = {
     none: "No orders from the shop yet.",
     tabs: { studio: "3D designs", shop: "Shop" },
     tabsLabel: "Kind of orders",
+  },
+  photo: {
+    menu: "Photo studio",
+    eyebrow: "The photo studio",
+    title: "Picture your watch.",
+    line: "Turn the watch you built, choose a place and take its photo.",
+    change: "Change the parts",
+    position: "Position",
+    positionHint: "Drag the watch to turn it, scroll or pinch to come closer.",
+    tilt: "Tilt",
+    place: "Place",
+    placeHint: "The photo takes the light and colour of the place. The AI then draws the place itself.",
+    placeHintPlain: "The photo takes the light and colour of the place.",
+    scenes: { studio: "Studio", marble: "Marble", oak: "Oak desk", yacht: "Yacht deck", night: "City at night" } satisfies Record<SceneId, string>,
+    take: "Take a photo",
+    shotFailed: "This browser could not take the photo.",
+    yours: "Your photo",
+    plain: "Photo from 3D",
+    download: "Download",
+    withAi: "Realistic AI photo",
+    aiLine: "The AI redraws this photo with real light and materials. Only this picture and the names of the parts are sent, to Cloudflare.",
+    aiOff: "The AI is not connected on this site yet. The photo from 3D is ready to download.",
+    make: "Make it realistic",
+    working: "Drawing the photo. This can take up to a minute.",
+    again: "Try again",
+    aiNote: "Made with AI: small details can differ from the watch you built.",
+    limit: "The free AI photos are used up for now. Try again later.",
+    failed: "The AI photo did not work this time. Try again.",
   },
   studio: "The design studio",
   makeYours: "Make it yours",

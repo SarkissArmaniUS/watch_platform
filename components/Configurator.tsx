@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -209,6 +210,9 @@ export function Configurator() {
             <Button kind="text" onClick={copyLink}>
               <span aria-live="polite">{copyText}</span>
             </Button>
+            <Link href={`/photo?watch=${product.id}&${buildQuery(product, build)}`} className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+              {texts.photo.take}
+            </Link>
             <Button kind="text" onClick={reset}>
               {texts.reset}
             </Button>

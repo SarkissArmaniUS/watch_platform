@@ -19,6 +19,15 @@ After that, every push to `main` is published automatically, and every branch ge
 
 Do not run load tests or penetration tests on Vercel: load tests are allowed only with Vercel's consent, and penetration tests are forbidden.
 
+## Realistic AI photos
+
+1. Create a free account on https://dash.cloudflare.com and stay on the free Workers plan.
+2. Open **Workers AI**, then **Use REST API**. Copy the **Account ID** and create a **Workers AI API token**.
+3. In Vercel open **Settings**, **Environment Variables** and add `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Mark the token as sensitive. Never write it in the code, in a chat or in GitHub.
+4. Press **Redeploy**: the page reads the keys when the site is built.
+
+To try it on your computer, put the same two lines into a file called `.env.local` and start `npm run dev` again. Git ignores this file.
+
 ## Good to know
 
 - The free Hobby plan is fine while this is a portfolio project. Before offering it to companies you will need Pro, $20 a month.
